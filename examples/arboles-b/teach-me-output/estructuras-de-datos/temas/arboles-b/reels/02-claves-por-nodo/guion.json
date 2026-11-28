@@ -1,0 +1,163 @@
+{
+  "tema": "arboles-b",
+  "reel": 2,
+  "de": 5,
+  "titulo": "¿Cuántas claves entran en un nodo?",
+  "voz": "ef_dora",
+  "escenas": [
+    {
+      "id": "gancho",
+      "visual": "Un nodo ancho, como un bloque de disco, con casilleros vacíos. Título grande: '¿Cuántas claves entran en un nodo?'.",
+      "en_pantalla": [
+        "¿Cuántas claves entran en un nodo?"
+      ],
+      "frases": [
+        {
+          "texto": "Un nodo de un árbol B no guarda una sola clave: guarda muchas. ¿Pero cuántas, exactamente?",
+          "cubre": []
+        }
+      ]
+    },
+    {
+      "id": "grado",
+      "visual": "Aparece una t enorme en color de acento con la etiqueta 'grado mínimo'. Al decir 'por lo menos dos', se escribe debajo la condición t ≥ 2.",
+      "en_pantalla": [
+        "t",
+        "grado mínimo",
+        "t ≥ 2"
+      ],
+      "formulas": {
+        "t-min": "t \\ge 2"
+      },
+      "frases": [
+        {
+          "texto": "Todo depende de un número que llamamos t: el grado mínimo del árbol.",
+          "cubre": [
+            "arbolb-claves.1"
+          ]
+        },
+        {
+          "texto": "Y t tiene que valer por lo menos dos.",
+          "cubre": [
+            "arbolb-claves.1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minimo",
+      "visual": "El nodo con casilleros. Una marca 'mínimo' en el casillero t − 1. Se llenan casilleros hasta esa marca. La fórmula del mínimo aparece arriba.",
+      "en_pantalla": [
+        "mínimo: t − 1 claves",
+        "(salvo la raíz)"
+      ],
+      "formulas": {
+        "minimo": "k \\ge t-1"
+      },
+      "frases": [
+        {
+          "texto": "Cada nodo, salvo la raíz, tiene como mínimo t menos una claves.",
+          "cubre": [
+            "arbolb-claves.2"
+          ]
+        },
+        {
+          "texto": "Menos que eso no puede tener: el nodo quedaría demasiado vacío.",
+          "cubre": [
+            "arbolb-claves.2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maximo",
+      "visual": "Sobre el mismo nodo aparece la marca 'máximo' en 2t − 1 y la fórmula completa se arma: t − 1 ≤ k ≤ 2t − 1, resaltando el lado derecho al nombrarlo.",
+      "en_pantalla": [
+        "máximo: 2t − 1 claves"
+      ],
+      "formulas": {
+        "rango": "t-1 \\le k \\le \\htmlId{rmax}{2t-1}"
+      },
+      "frases": [
+        {
+          "texto": "Y como máximo, cualquier nodo, incluida la raíz, tiene dos t menos una claves.",
+          "cubre": [
+            "arbolb-claves.3"
+          ]
+        },
+        {
+          "texto": "Ojo: el máximo es dos t menos una, no dos t.",
+          "cubre": [
+            "arbolb-claves.3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ejemplo",
+      "visual": "Ejemplo con t = 3: la fórmula se reescribe con números (3 − 1 = 2, 2·3 − 1 = 5). Dos nodos apilados: uno con 2 claves marcado 'mínimo' y uno con 5 marcado 'máximo'.",
+      "en_pantalla": [
+        "t = 3",
+        "entre 2 y 5 claves"
+      ],
+      "frases": [
+        {
+          "texto": "Por ejemplo, con t igual a tres, cada nodo tiene entre dos y cinco claves.",
+          "cubre": [
+            "arbolb-claves.2",
+            "arbolb-claves.3"
+          ],
+          "subtitulo": "Con t = 3: entre 2 y 5 claves."
+        }
+      ]
+    },
+    {
+      "id": "lleno",
+      "visual": "El nodo de 5 claves se resalta con un borde de acento y la etiqueta 'LLENO'.",
+      "en_pantalla": [
+        "2t − 1 claves = nodo lleno"
+      ],
+      "frases": [
+        {
+          "texto": "Cuando un nodo llega a dos t menos una claves, decimos que está lleno.",
+          "cubre": [
+            "arbolb-claves.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raiz",
+      "visual": "Arriba aparece la raíz con una sola clave y la etiqueta 'raíz: al menos 1'. El mínimo t − 1 se tacha sobre la raíz para mostrar la excepción.",
+      "en_pantalla": [
+        "raíz: al menos 1 clave"
+      ],
+      "frases": [
+        {
+          "texto": "La raíz es la excepción: si el árbol no está vacío, le alcanza con tener una sola clave.",
+          "cubre": [
+            "arbolb-claves.4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cierre",
+      "visual": "Resumen visual: el nodo con la regla t − 1 ≤ k ≤ 2t − 1 y la raíz con 1. Debajo: 'Próximo: las reglas que le dan forma al árbol'.",
+      "en_pantalla": [
+        "t − 1 ≤ claves ≤ 2t − 1",
+        "Próximo: la forma del árbol"
+      ],
+      "frases": [
+        {
+          "texto": "Entre t menos una y dos t menos una claves, y la raíz con al menos una. En el próximo: las reglas que le dan forma al árbol.",
+          "cubre": []
+        }
+      ],
+      "formulas": {
+        "rango-fin": "t-1 \\le k \\le 2t-1"
+      }
+    }
+  ],
+  "cierre": "Próximo: las reglas que le dan forma al árbol."
+}

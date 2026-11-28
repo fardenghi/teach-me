@@ -1,0 +1,8 @@
+{
+  "name": "teach-me",
+  "description": "Convierte el material de una materia en series de reels educativos verticales, animados y narrados, que cubren todo el contenido tema por tema. Ships /teach-me (Hyperframes).",
+  "version": "0.1.0",
+  "author": { "name": "Filipo" },
+  "license": "MIT",
+  "keywords": ["video", "educacion", "reels", "hyperframes", "skill", "español"]
+}

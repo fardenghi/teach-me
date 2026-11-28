@@ -1,0 +1,63 @@
+{
+  "tema": "arboles-b",
+  "reel": 1,
+  "de": 5,
+  "titulo": "¿Por qué existen los árboles B?",
+  "voz": "ef_dora",
+  "escenas": [
+    {
+      "id": "gancho",
+      "visual": "Un árbol binario alto y flaco que se estira hacia abajo, fuera de cuadro. Título grande: '¿Por qué otro árbol?'.",
+      "en_pantalla": ["¿Por qué otro árbol?"],
+      "frases": [
+        { "texto": "Si ya tenemos árboles binarios de búsqueda balanceados, ¿para qué inventar otro árbol?", "cubre": [] }
+      ]
+    },
+    {
+      "id": "repaso-bst",
+      "visual": "Puente: el BST con su altura h marcada por una regla al costado. Dos versiones apiladas: balanceado (altura log2 n) y degenerado (una lista, altura n), este en color de error.",
+      "en_pantalla": ["buscar = O(h)", "balanceado: h ≈ log₂ n", "degenerado: h = n"],
+      "frases": [
+        { "texto": "Repaso rápido: en un árbol binario de búsqueda, buscar cuesta tanto como la altura del árbol.", "puente": "bst-altura", "cubre": [] },
+        { "texto": "Si está balanceado, la altura es más o menos logaritmo en base dos de ene. Si se degenera, puede llegar a ene.", "puente": "bst-altura", "cubre": [] }
+      ]
+    },
+    {
+      "id": "disco",
+      "visual": "Comparación apilada: arriba un chip de memoria con un acceso instantáneo; abajo un disco con un acceso que tarda una eternidad (barra de progreso que no termina). Etiqueta: 'miles de veces más lento'.",
+      "en_pantalla": ["memoria", "disco: órdenes de magnitud más lento"],
+      "frases": [
+        { "texto": "Ahora pensá en datos que no entran en memoria y viven en disco.", "cubre": ["arbolb-motivacion.1"] },
+        { "texto": "Leer un bloque de disco es varios órdenes de magnitud más lento que acceder a memoria.", "cubre": ["arbolb-motivacion.2"] },
+        { "texto": "Entonces lo que cuesta no son las comparaciones: es cuántas veces vamos al disco.", "cubre": ["arbolb-motivacion.1"] }
+      ]
+    },
+    {
+      "id": "bst-en-disco",
+      "visual": "El BST balanceado; al recorrer de la raíz hacia una hoja, cada nivel se ilumina y suma un ícono de disco a un contador. El contador llega a 20 con la etiqueta '1.000.000 de claves'.",
+      "en_pantalla": ["1 nivel = 1 acceso", "1.000.000 claves → 20 accesos"],
+      "frases": [
+        { "texto": "Si guardamos un árbol binario en disco, cada nivel que bajamos es un acceso a disco.", "cubre": ["arbolb-motivacion.3"] },
+        { "texto": "Con un millón de claves, un árbol balanceado tiene unos veinte niveles: veinte accesos por cada búsqueda.", "cubre": ["arbolb-motivacion.4"] }
+      ]
+    },
+    {
+      "id": "idea",
+      "visual": "Los nodos del BST se fusionan en nodos anchos del tamaño de un bloque, cada uno con muchas claves. El árbol se aplasta: de 20 niveles a 3. El contador de accesos baja de 20 a 3.",
+      "en_pantalla": ["1 nodo = 1 bloque de disco", "muchas claves por nodo"],
+      "frases": [
+        { "texto": "La idea del árbol B es que cada nodo ocupe un bloque de disco completo y guarde muchas claves.", "cubre": ["arbolb-motivacion.5"] },
+        { "texto": "Así el árbol queda bajo y ancho, y una búsqueda hace muy pocos accesos.", "cubre": ["arbolb-motivacion.6"] }
+      ]
+    },
+    {
+      "id": "cierre",
+      "visual": "El árbol B bajo y ancho queda quieto; línea grande: 'Árbol bajo y ancho = pocos accesos a disco'. Debajo, 'Próximo: ¿cuántas claves entran en un nodo?'.",
+      "en_pantalla": ["Bajo y ancho = pocos accesos", "Próximo: ¿cuántas claves por nodo?"],
+      "frases": [
+        { "texto": "Bajo y ancho: pocos accesos a disco. En el próximo, cuántas claves entran en cada nodo.", "cubre": [] }
+      ]
+    }
+  ],
+  "cierre": "Próximo: ¿cuántas claves entran en un nodo?"
+}

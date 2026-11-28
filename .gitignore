@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+node_modules/
+.hyperframes/
+**/assets/voz/.cache/
+.DS_Store
+# salidas de corridas reales (el ejemplo sí se versiona)
+/teach-me-output/

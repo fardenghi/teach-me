@@ -1,0 +1,54 @@
+{
+  "tema": "arboles-b",
+  "reel": 4,
+  "de": 5,
+  "titulo": "¿Qué tan alto puede ser un árbol B?",
+  "voz": "ef_dora",
+  "escenas": [
+    {
+      "id": "gancho",
+      "visual": "El número 1.000.000.000 aterriza grande. Debajo: '¿cuántos accesos para encontrar una clave?'.",
+      "en_pantalla": ["1.000.000.000 claves", "¿cuántos accesos?"],
+      "frases": [
+        { "texto": "Mil millones de claves. ¿Cuántas veces hay que ir al disco para encontrar una?", "cubre": [] }
+      ]
+    },
+    {
+      "id": "cota",
+      "visual": "La fórmula h ≤ log_t((n+1)/2) se arma término por término: primero h, después el ≤, después log en base t (t resaltado), después (n+1)/2. Arriba, las condiciones n ≥ 1, t ≥ 2.",
+      "en_pantalla": ["n ≥ 1, t ≥ 2"],
+      "formulas": { "cota": "h \\le \\log_t \\frac{n+1}{2}" },
+      "frases": [
+        { "texto": "Para un árbol B con al menos una clave y grado mínimo t de al menos dos, la altura tiene un techo.", "cubre": ["arbolb-altura.1"] },
+        { "texto": "La altura es como mucho el logaritmo en base t de ene más uno, sobre dos.", "cubre": ["arbolb-altura.1"] },
+        { "texto": "Fijate que la base del logaritmo es t: cuanto más grande es t, más bajo queda el árbol.", "cubre": ["arbolb-altura.1"] }
+      ]
+    },
+    {
+      "id": "ejemplo",
+      "visual": "La fórmula se rellena con números: t = 1001, n = mil millones. El resultado aterriza: h ≤ 3. Un árbol esquemático de 4 niveles (raíz + 3) al lado.",
+      "en_pantalla": ["t = 1001", "n = 10⁹", "h ≤ 3"],
+      "frases": [
+        { "texto": "Ejemplo: con t igual a mil uno y mil millones de claves, la altura es como mucho tres, sin contar la raíz.", "cubre": ["arbolb-altura.2"], "subtitulo": "Con t = 1001 y mil millones de claves: altura ≤ 3 (sin contar la raíz)." }
+      ]
+    },
+    {
+      "id": "accesos",
+      "visual": "Un recorrido baja por los 4 niveles; cada nivel suma un ícono de disco a un contador que termina en 4. Al lado, en atenuado, el contador del BST del reel 1 marcando 20 para comparar.",
+      "en_pantalla": ["máximo 4 accesos", "BST: 20 accesos (con 1 millón)"],
+      "frases": [
+        { "texto": "La raíz más tres niveles: una búsqueda hace como máximo cuatro accesos a disco.", "cubre": ["arbolb-altura.3"] },
+        { "texto": "Y eso con mil millones de claves.", "cubre": ["arbolb-altura.3"] }
+      ]
+    },
+    {
+      "id": "cierre",
+      "visual": "Línea grande: 'Base t grande → árbol bajo'. Debajo: 'Próximo: buscar una clave, paso a paso'.",
+      "en_pantalla": ["Base t grande → árbol bajo", "Próximo: la búsqueda"],
+      "frases": [
+        { "texto": "Logaritmo en base t: con t grande, el árbol es bajísimo. En el próximo, cómo se busca una clave paso a paso.", "cubre": [] }
+      ]
+    }
+  ],
+  "cierre": "Próximo: buscar una clave, paso a paso."
+}

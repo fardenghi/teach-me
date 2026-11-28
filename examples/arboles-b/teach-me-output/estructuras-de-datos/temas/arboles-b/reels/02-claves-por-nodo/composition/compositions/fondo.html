@@ -1,0 +1,14 @@
+<!-- Fondo persistente de todo el reel (lo escribe el agente; armar_reel.py no lo pisa). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; --fondo:#14171C;--tinta:#F2EFE6;--atenuado:#8A8F98;--acento:#FFC94A;--error:#FF6B6B;--ok:#6BD49A;--panel:#1E232B;--f-titulos:'Outfit';--f-texto:'Inter';--f-mono:'JetBrains Mono'; }
+    #fondo-base { position: absolute; inset: 0; background: var(--fondo); }
+  </style>
+  <div id="root" data-composition-id="fondo" data-width="1080" data-height="1920" data-layout-ignore>
+    <div id="fondo-base"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["fondo"] = tl;
+  </script>
+</template>

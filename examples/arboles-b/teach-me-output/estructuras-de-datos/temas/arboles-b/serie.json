@@ -1,0 +1,56 @@
+{
+  "tema": "arboles-b",
+  "titulo": "Árboles B",
+  "reels": [
+    {
+      "n": 1,
+      "slug": "por-que-arboles-b",
+      "titulo": "¿Por qué existen los árboles B?",
+      "pregunta": "Si ya tenemos BST balanceados, ¿para qué otro árbol?",
+      "objetivo": "Entender que con datos en disco lo que cuesta son los accesos, y que un árbol bajo y ancho los minimiza.",
+      "cubre": ["arbolb-motivacion.1", "arbolb-motivacion.2", "arbolb-motivacion.3", "arbolb-motivacion.4", "arbolb-motivacion.5", "arbolb-motivacion.6"],
+      "puentes": ["bst-altura"],
+      "duracion_objetivo": 65
+    },
+    {
+      "n": 2,
+      "slug": "claves-por-nodo",
+      "titulo": "¿Cuántas claves entran en un nodo?",
+      "pregunta": "Un nodo guarda muchas claves, pero ¿cuántas exactamente?",
+      "objetivo": "Conocer el grado mínimo t y el rango de claves de cada nodo, incluida la excepción de la raíz.",
+      "cubre": ["arbolb-claves.1", "arbolb-claves.2", "arbolb-claves.3", "arbolb-claves.4", "arbolb-claves.5"],
+      "puentes": [],
+      "duracion_objetivo": 60
+    },
+    {
+      "n": 3,
+      "slug": "forma-del-arbol",
+      "titulo": "Las reglas que le dan forma al árbol",
+      "pregunta": "¿Cuántos hijos tiene un nodo y dónde va cada clave?",
+      "objetivo": "Entender la relación claves–hijos, el orden de las claves como separadores y por qué todas las hojas están al mismo nivel.",
+      "cubre": ["arbolb-estructura.1", "arbolb-estructura.2", "arbolb-estructura.3", "arbolb-estructura.4"],
+      "puentes": [],
+      "duracion_objetivo": 60
+    },
+    {
+      "n": 4,
+      "slug": "que-tan-alto",
+      "titulo": "¿Qué tan alto puede ser un árbol B?",
+      "pregunta": "Mil millones de claves: ¿cuántos accesos para encontrar una?",
+      "objetivo": "Leer la cota de altura y aplicarla al ejemplo del apunte.",
+      "cubre": ["arbolb-altura.1", "arbolb-altura.2", "arbolb-altura.3"],
+      "puentes": [],
+      "duracion_objetivo": 55
+    },
+    {
+      "n": 5,
+      "slug": "buscar-una-clave",
+      "titulo": "Buscar una clave, paso a paso",
+      "pregunta": "¿Cómo se encuentra una clave bajando por el árbol?",
+      "objetivo": "Ejecutar la búsqueda sobre un ejemplo y entender su costo en accesos y en comparaciones.",
+      "cubre": ["arbolb-busqueda.1", "arbolb-busqueda.2", "arbolb-busqueda.3", "arbolb-busqueda.4", "arbolb-busqueda.5", "arbolb-busqueda.6"],
+      "puentes": [],
+      "duracion_objetivo": 80
+    }
+  ]
+}

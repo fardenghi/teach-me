@@ -1,0 +1,91 @@
+{
+  "materia": "Estructuras de Datos",
+  "fuentes": [{ "id": "f1", "archivo": "material/f1-apunte-arboles-b.md" }],
+  "temas": [
+    { "id": "arboles-bst", "titulo": "Árboles binarios de búsqueda" },
+    { "id": "arboles-b", "titulo": "Árboles B" }
+  ],
+  "conceptos": [
+    {
+      "id": "bst-altura",
+      "tema": "arboles-bst",
+      "titulo": "Costo de búsqueda y altura de un BST",
+      "tipo": "propiedad",
+      "requiere": [],
+      "detalles": [
+        { "id": "bst-altura.1", "texto": "Buscar una clave en un BST cuesta O(h), con h la altura.", "fuente": "f1#repaso" },
+        { "id": "bst-altura.2", "texto": "Un BST balanceado con n claves tiene altura aproximadamente log2 n.", "fuente": "f1#repaso" },
+        { "id": "bst-altura.3", "texto": "Un BST degenerado puede tener altura n.", "fuente": "f1#repaso" }
+      ]
+    },
+    {
+      "id": "arbolb-motivacion",
+      "tema": "arboles-b",
+      "titulo": "Por qué existen los árboles B",
+      "tipo": "causa-efecto",
+      "requiere": ["bst-altura"],
+      "detalles": [
+        { "id": "arbolb-motivacion.1", "texto": "Con datos en disco, el costo dominante es la cantidad de accesos a disco, no las comparaciones.", "fuente": "f1#motivacion" },
+        { "id": "arbolb-motivacion.2", "texto": "Leer un bloque de disco es varios órdenes de magnitud más lento que acceder a memoria principal.", "fuente": "f1#motivacion" },
+        { "id": "arbolb-motivacion.3", "texto": "En un BST guardado en disco, cada nivel recorrido es un acceso a disco.", "fuente": "f1#motivacion" },
+        { "id": "arbolb-motivacion.4", "texto": "Con un millón de claves, un BST balanceado tiene unos 20 niveles: 20 accesos por búsqueda.", "fuente": "f1#motivacion" },
+        { "id": "arbolb-motivacion.5", "texto": "Idea del árbol B: cada nodo ocupa un bloque de disco completo y guarda muchas claves.", "fuente": "f1#motivacion" },
+        { "id": "arbolb-motivacion.6", "texto": "Así el árbol es bajo y ancho, y una búsqueda hace muy pocos accesos.", "fuente": "f1#motivacion" }
+      ]
+    },
+    {
+      "id": "arbolb-claves",
+      "tema": "arboles-b",
+      "titulo": "Grado mínimo y cantidad de claves por nodo",
+      "tipo": "definicion",
+      "requiere": ["arbolb-motivacion"],
+      "detalles": [
+        { "id": "arbolb-claves.1", "texto": "Un árbol B tiene un grado mínimo t, con t ≥ 2.", "tex": "t \\ge 2", "fuente": "f1#definicion" },
+        { "id": "arbolb-claves.2", "texto": "Todo nodo distinto de la raíz tiene al menos t − 1 claves.", "tex": "k \\ge t-1", "fuente": "f1#definicion" },
+        { "id": "arbolb-claves.3", "texto": "Todo nodo tiene a lo sumo 2t − 1 claves (también la raíz).", "tex": "k \\le 2t-1", "fuente": "f1#definicion" },
+        { "id": "arbolb-claves.4", "texto": "La raíz de un árbol no vacío tiene al menos 1 clave.", "fuente": "f1#definicion" },
+        { "id": "arbolb-claves.5", "texto": "Un nodo con 2t − 1 claves se dice lleno.", "fuente": "f1#definicion" }
+      ]
+    },
+    {
+      "id": "arbolb-estructura",
+      "tema": "arboles-b",
+      "titulo": "Hijos, orden de las claves y nivel de las hojas",
+      "tipo": "definicion",
+      "requiere": ["arbolb-claves"],
+      "detalles": [
+        { "id": "arbolb-estructura.1", "texto": "Un nodo interno con k claves tiene exactamente k + 1 hijos.", "fuente": "f1#definicion" },
+        { "id": "arbolb-estructura.2", "texto": "Las claves de cada nodo están ordenadas de menor a mayor.", "fuente": "f1#definicion" },
+        { "id": "arbolb-estructura.3", "texto": "Las claves de un nodo separan los rangos de sus hijos: las claves del hijo i están entre la clave i − 1 y la clave i del padre.", "fuente": "f1#definicion" },
+        { "id": "arbolb-estructura.4", "texto": "Todas las hojas están en el mismo nivel.", "fuente": "f1#definicion" }
+      ]
+    },
+    {
+      "id": "arbolb-altura",
+      "tema": "arboles-b",
+      "titulo": "Cota de la altura",
+      "tipo": "formula",
+      "requiere": ["arbolb-claves", "arbolb-estructura"],
+      "detalles": [
+        { "id": "arbolb-altura.1", "texto": "Con n ≥ 1 claves y t ≥ 2, la altura cumple h ≤ log_t((n + 1) / 2).", "tex": "h \\le \\log_t \\frac{n+1}{2}", "fuente": "f1#altura" },
+        { "id": "arbolb-altura.2", "texto": "Ejemplo: con t = 1001 y mil millones de claves, la altura es a lo sumo 3 (sin contar la raíz).", "fuente": "f1#altura" },
+        { "id": "arbolb-altura.3", "texto": "En ese ejemplo una búsqueda hace como máximo 4 accesos a disco.", "fuente": "f1#altura" }
+      ]
+    },
+    {
+      "id": "arbolb-busqueda",
+      "tema": "arboles-b",
+      "titulo": "Algoritmo de búsqueda",
+      "tipo": "algoritmo",
+      "requiere": ["arbolb-estructura", "arbolb-altura"],
+      "detalles": [
+        { "id": "arbolb-busqueda.1", "texto": "Paso 1: recorrer las claves del nodo x hasta la primera mayor o igual que k.", "fuente": "f1#busqueda" },
+        { "id": "arbolb-busqueda.2", "texto": "Paso 2: si esa clave es igual a k, se encontró.", "fuente": "f1#busqueda" },
+        { "id": "arbolb-busqueda.3", "texto": "Paso 3: si no, y x es hoja, k no está en el árbol.", "fuente": "f1#busqueda" },
+        { "id": "arbolb-busqueda.4", "texto": "Paso 4: si no, bajar al hijo a la izquierda de esa clave (o al último hijo si todas son menores que k) y repetir.", "fuente": "f1#busqueda" },
+        { "id": "arbolb-busqueda.5", "texto": "Cada nivel cuesta un acceso a disco: la búsqueda hace O(h) = O(log_t n) accesos.", "fuente": "f1#busqueda" },
+        { "id": "arbolb-busqueda.6", "texto": "Dentro de cada nodo se hacen O(t) comparaciones, u O(log t) con búsqueda binaria; son baratas porque el nodo ya está en memoria.", "fuente": "f1#busqueda" }
+      ]
+    }
+  ]
+}

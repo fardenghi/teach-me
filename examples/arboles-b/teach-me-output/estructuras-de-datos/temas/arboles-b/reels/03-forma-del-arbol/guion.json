@@ -1,0 +1,61 @@
+{
+  "tema": "arboles-b",
+  "reel": 3,
+  "de": 5,
+  "titulo": "Las reglas que le dan forma al árbol",
+  "voz": "ef_dora",
+  "escenas": [
+    {
+      "id": "gancho",
+      "visual": "Un nodo con tres claves 10, 20, 30 y flechas que salen hacia abajo con signos de pregunta. Título: '¿Cuántos hijos tiene?'.",
+      "en_pantalla": ["¿Cuántos hijos tiene este nodo?"],
+      "frases": [
+        { "texto": "Este nodo tiene tres claves. ¿Cuántos hijos tiene, y qué va en cada uno?", "cubre": [] }
+      ]
+    },
+    {
+      "id": "hijos",
+      "visual": "Entre y alrededor de las claves aparecen cuatro punteros, uno por hueco: antes del 10, entre 10 y 20, entre 20 y 30, después del 30. Se rotula 'k claves → k + 1 hijos'.",
+      "en_pantalla": ["k claves → k + 1 hijos"],
+      "frases": [
+        { "texto": "Un nodo interno con k claves tiene exactamente k más un hijos.", "cubre": ["arbolb-estructura.1"] },
+        { "texto": "Tres claves, cuatro hijos: uno por cada hueco entre claves, más los dos extremos.", "cubre": ["arbolb-estructura.1"] }
+      ]
+    },
+    {
+      "id": "orden",
+      "visual": "Las claves del nodo se reordenan solas de un estado desordenado (30, 10, 20) a 10, 20, 30 con una flecha 'de menor a mayor'.",
+      "en_pantalla": ["claves ordenadas de menor a mayor"],
+      "frases": [
+        { "texto": "Dentro de cada nodo, las claves están ordenadas de menor a mayor.", "cubre": ["arbolb-estructura.2"] }
+      ]
+    },
+    {
+      "id": "separadores",
+      "visual": "Bajo cada puntero aparece un hijo con claves de ejemplo: [3, 7], [12, 15], [22, 27], [35, 40]. Cada hijo se resalta junto con las dos claves del padre que lo encierran: 'entre 10 y 20'.",
+      "en_pantalla": ["hijo i: entre la clave i − 1 y la clave i", "12, 15 → entre 10 y 20"],
+      "frases": [
+        { "texto": "Además, las claves del padre separan los rangos de los hijos.", "cubre": ["arbolb-estructura.3"] },
+        { "texto": "Todo lo que hay en un hijo está entre las dos claves del padre que lo rodean. Por ejemplo, este hijo va entre diez y veinte.", "cubre": ["arbolb-estructura.3"] }
+      ]
+    },
+    {
+      "id": "hojas",
+      "visual": "Vista del árbol completo con tres niveles. Una línea horizontal punteada pasa por todas las hojas, que quedan exactamente a la misma altura. Un intento de hoja más abajo aparece tachado en color de error.",
+      "en_pantalla": ["todas las hojas en el mismo nivel"],
+      "frases": [
+        { "texto": "Y la última regla: todas las hojas están en el mismo nivel.", "cubre": ["arbolb-estructura.4"] },
+        { "texto": "No hay ramas más largas que otras: el árbol está perfectamente parejo.", "cubre": ["arbolb-estructura.4"] }
+      ]
+    },
+    {
+      "id": "cierre",
+      "visual": "El árbol queda quieto con las tres reglas como etiquetas cortas sobre sus partes. Debajo: 'Próximo: ¿qué tan alto puede ser?'.",
+      "en_pantalla": ["k + 1 hijos · claves separadoras · hojas parejas", "Próximo: la altura"],
+      "frases": [
+        { "texto": "Claves ordenadas que separan a sus hijos, y hojas parejas. En el próximo: qué tan alto puede ser un árbol B.", "cubre": [] }
+      ]
+    }
+  ],
+  "cierre": "Próximo: ¿qué tan alto puede ser un árbol B?"
+}

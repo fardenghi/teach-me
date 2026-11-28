@@ -1,0 +1,1134 @@
+[
+  {
+    "texto": "Un nodo de un",
+    "inicio": 0.35,
+    "fin": 1.188,
+    "palabras": [
+      {
+        "texto": "Un",
+        "inicio": 0.35,
+        "fin": 0.53
+      },
+      {
+        "texto": "nodo",
+        "inicio": 0.53,
+        "fin": 0.829
+      },
+      {
+        "texto": "de",
+        "inicio": 0.829,
+        "fin": 1.009
+      },
+      {
+        "texto": "un",
+        "inicio": 1.009,
+        "fin": 1.188
+      }
+    ]
+  },
+  {
+    "texto": "árbol B no guarda",
+    "inicio": 1.188,
+    "fin": 2.267,
+    "palabras": [
+      {
+        "texto": "árbol",
+        "inicio": 1.188,
+        "fin": 1.548
+      },
+      {
+        "texto": "B",
+        "inicio": 1.548,
+        "fin": 1.668
+      },
+      {
+        "texto": "no",
+        "inicio": 1.668,
+        "fin": 1.847
+      },
+      {
+        "texto": "guarda",
+        "inicio": 1.847,
+        "fin": 2.267
+      }
+    ]
+  },
+  {
+    "texto": "una sola clave:",
+    "inicio": 2.267,
+    "fin": 3.165,
+    "palabras": [
+      {
+        "texto": "una",
+        "inicio": 2.267,
+        "fin": 2.506
+      },
+      {
+        "texto": "sola",
+        "inicio": 2.506,
+        "fin": 2.806
+      },
+      {
+        "texto": "clave:",
+        "inicio": 2.806,
+        "fin": 3.165
+      }
+    ]
+  },
+  {
+    "texto": "guarda muchas.",
+    "inicio": 3.165,
+    "fin": 4.003,
+    "palabras": [
+      {
+        "texto": "guarda",
+        "inicio": 3.165,
+        "fin": 3.584
+      },
+      {
+        "texto": "muchas.",
+        "inicio": 3.584,
+        "fin": 4.003
+      }
+    ]
+  },
+  {
+    "texto": "¿Pero cuántas,",
+    "inicio": 4.003,
+    "fin": 4.782,
+    "palabras": [
+      {
+        "texto": "¿Pero",
+        "inicio": 4.003,
+        "fin": 4.303
+      },
+      {
+        "texto": "cuántas,",
+        "inicio": 4.303,
+        "fin": 4.782
+      }
+    ]
+  },
+  {
+    "texto": "exactamente?",
+    "inicio": 4.782,
+    "fin": 5.501,
+    "palabras": [
+      {
+        "texto": "exactamente?",
+        "inicio": 4.782,
+        "fin": 5.501
+      }
+    ]
+  },
+  {
+    "texto": "Todo depende de un",
+    "inicio": 6.001,
+    "fin": 7.082,
+    "palabras": [
+      {
+        "texto": "Todo",
+        "inicio": 6.001,
+        "fin": 6.285
+      },
+      {
+        "texto": "depende",
+        "inicio": 6.285,
+        "fin": 6.74
+      },
+      {
+        "texto": "de",
+        "inicio": 6.74,
+        "fin": 6.911
+      },
+      {
+        "texto": "un",
+        "inicio": 6.911,
+        "fin": 7.082
+      }
+    ]
+  },
+  {
+    "texto": "número que llamamos t:",
+    "inicio": 7.082,
+    "fin": 8.333,
+    "palabras": [
+      {
+        "texto": "número",
+        "inicio": 7.082,
+        "fin": 7.48
+      },
+      {
+        "texto": "que",
+        "inicio": 7.48,
+        "fin": 7.707
+      },
+      {
+        "texto": "llamamos",
+        "inicio": 7.707,
+        "fin": 8.219
+      },
+      {
+        "texto": "t:",
+        "inicio": 8.219,
+        "fin": 8.333
+      }
+    ]
+  },
+  {
+    "texto": "el grado mínimo del",
+    "inicio": 8.333,
+    "fin": 9.471,
+    "palabras": [
+      {
+        "texto": "el",
+        "inicio": 8.333,
+        "fin": 8.504
+      },
+      {
+        "texto": "grado",
+        "inicio": 8.504,
+        "fin": 8.845
+      },
+      {
+        "texto": "mínimo",
+        "inicio": 8.845,
+        "fin": 9.243
+      },
+      {
+        "texto": "del",
+        "inicio": 9.243,
+        "fin": 9.471
+      }
+    ]
+  },
+  {
+    "texto": "árbol.",
+    "inicio": 9.471,
+    "fin": 9.812,
+    "palabras": [
+      {
+        "texto": "árbol.",
+        "inicio": 9.471,
+        "fin": 9.812
+      }
+    ]
+  },
+  {
+    "texto": "Y t tiene que",
+    "inicio": 10.032,
+    "fin": 10.853,
+    "palabras": [
+      {
+        "texto": "Y",
+        "inicio": 10.032,
+        "fin": 10.15
+      },
+      {
+        "texto": "t",
+        "inicio": 10.15,
+        "fin": 10.267
+      },
+      {
+        "texto": "tiene",
+        "inicio": 10.267,
+        "fin": 10.619
+      },
+      {
+        "texto": "que",
+        "inicio": 10.619,
+        "fin": 10.853
+      }
+    ]
+  },
+  {
+    "texto": "valer por lo menos",
+    "inicio": 10.853,
+    "fin": 11.967,
+    "palabras": [
+      {
+        "texto": "valer",
+        "inicio": 10.853,
+        "fin": 11.205
+      },
+      {
+        "texto": "por",
+        "inicio": 11.205,
+        "fin": 11.44
+      },
+      {
+        "texto": "lo",
+        "inicio": 11.44,
+        "fin": 11.616
+      },
+      {
+        "texto": "menos",
+        "inicio": 11.616,
+        "fin": 11.967
+      }
+    ]
+  },
+  {
+    "texto": "dos.",
+    "inicio": 11.967,
+    "fin": 12.202,
+    "palabras": [
+      {
+        "texto": "dos.",
+        "inicio": 11.967,
+        "fin": 12.202
+      }
+    ]
+  },
+  {
+    "texto": "Cada nodo,",
+    "inicio": 12.702,
+    "fin": 13.309,
+    "palabras": [
+      {
+        "texto": "Cada",
+        "inicio": 12.702,
+        "fin": 13.006
+      },
+      {
+        "texto": "nodo,",
+        "inicio": 13.006,
+        "fin": 13.309
+      }
+    ]
+  },
+  {
+    "texto": "salvo la raíz,",
+    "inicio": 13.309,
+    "fin": 14.159,
+    "palabras": [
+      {
+        "texto": "salvo",
+        "inicio": 13.309,
+        "fin": 13.673
+      },
+      {
+        "texto": "la",
+        "inicio": 13.673,
+        "fin": 13.855
+      },
+      {
+        "texto": "raíz,",
+        "inicio": 13.855,
+        "fin": 14.159
+      }
+    ]
+  },
+  {
+    "texto": "tiene como mínimo t",
+    "inicio": 14.159,
+    "fin": 15.373,
+    "palabras": [
+      {
+        "texto": "tiene",
+        "inicio": 14.159,
+        "fin": 14.523
+      },
+      {
+        "texto": "como",
+        "inicio": 14.523,
+        "fin": 14.826
+      },
+      {
+        "texto": "mínimo",
+        "inicio": 14.826,
+        "fin": 15.251
+      },
+      {
+        "texto": "t",
+        "inicio": 15.251,
+        "fin": 15.373
+      }
+    ]
+  },
+  {
+    "texto": "menos una claves.",
+    "inicio": 15.373,
+    "fin": 16.404,
+    "palabras": [
+      {
+        "texto": "menos",
+        "inicio": 15.373,
+        "fin": 15.737
+      },
+      {
+        "texto": "una",
+        "inicio": 15.737,
+        "fin": 15.98
+      },
+      {
+        "texto": "claves.",
+        "inicio": 15.98,
+        "fin": 16.404
+      }
+    ]
+  },
+  {
+    "texto": "Menos que eso no",
+    "inicio": 16.624,
+    "fin": 17.653,
+    "palabras": [
+      {
+        "texto": "Menos",
+        "inicio": 16.624,
+        "fin": 16.987
+      },
+      {
+        "texto": "que",
+        "inicio": 16.987,
+        "fin": 17.229
+      },
+      {
+        "texto": "eso",
+        "inicio": 17.229,
+        "fin": 17.471
+      },
+      {
+        "texto": "no",
+        "inicio": 17.471,
+        "fin": 17.653
+      }
+    ]
+  },
+  {
+    "texto": "puede tener:",
+    "inicio": 17.653,
+    "fin": 18.378,
+    "palabras": [
+      {
+        "texto": "puede",
+        "inicio": 17.653,
+        "fin": 18.015
+      },
+      {
+        "texto": "tener:",
+        "inicio": 18.015,
+        "fin": 18.378
+      }
+    ]
+  },
+  {
+    "texto": "el nodo quedaría demasiado",
+    "inicio": 18.378,
+    "fin": 20.011,
+    "palabras": [
+      {
+        "texto": "el",
+        "inicio": 18.378,
+        "fin": 18.56
+      },
+      {
+        "texto": "nodo",
+        "inicio": 18.56,
+        "fin": 18.862
+      },
+      {
+        "texto": "quedaría",
+        "inicio": 18.862,
+        "fin": 19.407
+      },
+      {
+        "texto": "demasiado",
+        "inicio": 19.407,
+        "fin": 20.011
+      }
+    ]
+  },
+  {
+    "texto": "vacío.",
+    "inicio": 20.011,
+    "fin": 20.374,
+    "palabras": [
+      {
+        "texto": "vacío.",
+        "inicio": 20.011,
+        "fin": 20.374
+      }
+    ]
+  },
+  {
+    "texto": "Y como máximo,",
+    "inicio": 20.874,
+    "fin": 21.729,
+    "palabras": [
+      {
+        "texto": "Y",
+        "inicio": 20.874,
+        "fin": 20.996
+      },
+      {
+        "texto": "como",
+        "inicio": 20.996,
+        "fin": 21.302
+      },
+      {
+        "texto": "máximo,",
+        "inicio": 21.302,
+        "fin": 21.729
+      }
+    ]
+  },
+  {
+    "texto": "cualquier nodo,",
+    "inicio": 21.729,
+    "fin": 22.644,
+    "palabras": [
+      {
+        "texto": "cualquier",
+        "inicio": 21.729,
+        "fin": 22.339
+      },
+      {
+        "texto": "nodo,",
+        "inicio": 22.339,
+        "fin": 22.644
+      }
+    ]
+  },
+  {
+    "texto": "incluida la raíz,",
+    "inicio": 22.644,
+    "fin": 23.682,
+    "palabras": [
+      {
+        "texto": "incluida",
+        "inicio": 22.644,
+        "fin": 23.194
+      },
+      {
+        "texto": "la",
+        "inicio": 23.194,
+        "fin": 23.377
+      },
+      {
+        "texto": "raíz,",
+        "inicio": 23.377,
+        "fin": 23.682
+      }
+    ]
+  },
+  {
+    "texto": "tiene dos t menos",
+    "inicio": 23.682,
+    "fin": 24.78,
+    "palabras": [
+      {
+        "texto": "tiene",
+        "inicio": 23.682,
+        "fin": 24.048
+      },
+      {
+        "texto": "dos",
+        "inicio": 24.048,
+        "fin": 24.292
+      },
+      {
+        "texto": "t",
+        "inicio": 24.292,
+        "fin": 24.414
+      },
+      {
+        "texto": "menos",
+        "inicio": 24.414,
+        "fin": 24.78
+      }
+    ]
+  },
+  {
+    "texto": "una claves.",
+    "inicio": 24.78,
+    "fin": 25.452,
+    "palabras": [
+      {
+        "texto": "una",
+        "inicio": 24.78,
+        "fin": 25.025
+      },
+      {
+        "texto": "claves.",
+        "inicio": 25.025,
+        "fin": 25.452
+      }
+    ]
+  },
+  {
+    "texto": "Ojo:",
+    "inicio": 25.672,
+    "fin": 25.928,
+    "palabras": [
+      {
+        "texto": "Ojo:",
+        "inicio": 25.672,
+        "fin": 25.928
+      }
+    ]
+  },
+  {
+    "texto": "el máximo es dos",
+    "inicio": 25.928,
+    "fin": 27.015,
+    "palabras": [
+      {
+        "texto": "el",
+        "inicio": 25.928,
+        "fin": 26.12
+      },
+      {
+        "texto": "máximo",
+        "inicio": 26.12,
+        "fin": 26.567
+      },
+      {
+        "texto": "es",
+        "inicio": 26.567,
+        "fin": 26.759
+      },
+      {
+        "texto": "dos",
+        "inicio": 26.759,
+        "fin": 27.015
+      }
+    ]
+  },
+  {
+    "texto": "t menos una,",
+    "inicio": 27.015,
+    "fin": 27.782,
+    "palabras": [
+      {
+        "texto": "t",
+        "inicio": 27.015,
+        "fin": 27.143
+      },
+      {
+        "texto": "menos",
+        "inicio": 27.143,
+        "fin": 27.527
+      },
+      {
+        "texto": "una,",
+        "inicio": 27.527,
+        "fin": 27.782
+      }
+    ]
+  },
+  {
+    "texto": "no dos t.",
+    "inicio": 27.782,
+    "fin": 28.358,
+    "palabras": [
+      {
+        "texto": "no",
+        "inicio": 27.782,
+        "fin": 27.974
+      },
+      {
+        "texto": "dos",
+        "inicio": 27.974,
+        "fin": 28.23
+      },
+      {
+        "texto": "t.",
+        "inicio": 28.23,
+        "fin": 28.358
+      }
+    ]
+  },
+  {
+    "texto": "Con t = 3:",
+    "inicio": 28.858,
+    "fin": 30.221,
+    "palabras": [
+      {
+        "texto": "Con",
+        "inicio": 28.858,
+        "fin": 29.464
+      },
+      {
+        "texto": "t",
+        "inicio": 29.464,
+        "fin": 29.767
+      },
+      {
+        "texto": "=",
+        "inicio": 29.767,
+        "fin": 29.918
+      },
+      {
+        "texto": "3:",
+        "inicio": 29.918,
+        "fin": 30.221
+      }
+    ]
+  },
+  {
+    "texto": "entre 2 y 5",
+    "inicio": 30.221,
+    "fin": 32.039,
+    "palabras": [
+      {
+        "texto": "entre",
+        "inicio": 30.221,
+        "fin": 31.13
+      },
+      {
+        "texto": "2",
+        "inicio": 31.13,
+        "fin": 31.433
+      },
+      {
+        "texto": "y",
+        "inicio": 31.433,
+        "fin": 31.736
+      },
+      {
+        "texto": "5",
+        "inicio": 31.736,
+        "fin": 32.039
+      }
+    ]
+  },
+  {
+    "texto": "claves.",
+    "inicio": 32.039,
+    "fin": 33.099,
+    "palabras": [
+      {
+        "texto": "claves.",
+        "inicio": 32.039,
+        "fin": 33.099
+      }
+    ]
+  },
+  {
+    "texto": "Cuando un nodo llega",
+    "inicio": 33.599,
+    "fin": 34.732,
+    "palabras": [
+      {
+        "texto": "Cuando",
+        "inicio": 33.599,
+        "fin": 33.977
+      },
+      {
+        "texto": "un",
+        "inicio": 33.977,
+        "fin": 34.139
+      },
+      {
+        "texto": "nodo",
+        "inicio": 34.139,
+        "fin": 34.408
+      },
+      {
+        "texto": "llega",
+        "inicio": 34.408,
+        "fin": 34.732
+      }
+    ]
+  },
+  {
+    "texto": "a dos t menos",
+    "inicio": 34.732,
+    "fin": 35.488,
+    "palabras": [
+      {
+        "texto": "a",
+        "inicio": 34.732,
+        "fin": 34.84
+      },
+      {
+        "texto": "dos",
+        "inicio": 34.84,
+        "fin": 35.056
+      },
+      {
+        "texto": "t",
+        "inicio": 35.056,
+        "fin": 35.164
+      },
+      {
+        "texto": "menos",
+        "inicio": 35.164,
+        "fin": 35.488
+      }
+    ]
+  },
+  {
+    "texto": "una claves,",
+    "inicio": 35.488,
+    "fin": 36.081,
+    "palabras": [
+      {
+        "texto": "una",
+        "inicio": 35.488,
+        "fin": 35.703
+      },
+      {
+        "texto": "claves,",
+        "inicio": 35.703,
+        "fin": 36.081
+      }
+    ]
+  },
+  {
+    "texto": "decimos que está lleno.",
+    "inicio": 36.081,
+    "fin": 37.322,
+    "palabras": [
+      {
+        "texto": "decimos",
+        "inicio": 36.081,
+        "fin": 36.513
+      },
+      {
+        "texto": "que",
+        "inicio": 36.513,
+        "fin": 36.729
+      },
+      {
+        "texto": "está",
+        "inicio": 36.729,
+        "fin": 36.998
+      },
+      {
+        "texto": "lleno.",
+        "inicio": 36.998,
+        "fin": 37.322
+      }
+    ]
+  },
+  {
+    "texto": "La raíz es la",
+    "inicio": 37.822,
+    "fin": 38.673,
+    "palabras": [
+      {
+        "texto": "La",
+        "inicio": 37.822,
+        "fin": 38.004
+      },
+      {
+        "texto": "raíz",
+        "inicio": 38.004,
+        "fin": 38.308
+      },
+      {
+        "texto": "es",
+        "inicio": 38.308,
+        "fin": 38.49
+      },
+      {
+        "texto": "la",
+        "inicio": 38.49,
+        "fin": 38.673
+      }
+    ]
+  },
+  {
+    "texto": "excepción:",
+    "inicio": 38.673,
+    "fin": 39.28,
+    "palabras": [
+      {
+        "texto": "excepción:",
+        "inicio": 38.673,
+        "fin": 39.28
+      }
+    ]
+  },
+  {
+    "texto": "si el árbol no",
+    "inicio": 39.28,
+    "fin": 40.191,
+    "palabras": [
+      {
+        "texto": "si",
+        "inicio": 39.28,
+        "fin": 39.462
+      },
+      {
+        "texto": "el",
+        "inicio": 39.462,
+        "fin": 39.645
+      },
+      {
+        "texto": "árbol",
+        "inicio": 39.645,
+        "fin": 40.009
+      },
+      {
+        "texto": "no",
+        "inicio": 40.009,
+        "fin": 40.191
+      }
+    ]
+  },
+  {
+    "texto": "está vacío,",
+    "inicio": 40.191,
+    "fin": 40.86,
+    "palabras": [
+      {
+        "texto": "está",
+        "inicio": 40.191,
+        "fin": 40.495
+      },
+      {
+        "texto": "vacío,",
+        "inicio": 40.495,
+        "fin": 40.86
+      }
+    ]
+  },
+  {
+    "texto": "le alcanza con tener",
+    "inicio": 40.86,
+    "fin": 42.136,
+    "palabras": [
+      {
+        "texto": "le",
+        "inicio": 40.86,
+        "fin": 41.042
+      },
+      {
+        "texto": "alcanza",
+        "inicio": 41.042,
+        "fin": 41.528
+      },
+      {
+        "texto": "con",
+        "inicio": 41.528,
+        "fin": 41.771
+      },
+      {
+        "texto": "tener",
+        "inicio": 41.771,
+        "fin": 42.136
+      }
+    ]
+  },
+  {
+    "texto": "una sola clave.",
+    "inicio": 42.136,
+    "fin": 43.047,
+    "palabras": [
+      {
+        "texto": "una",
+        "inicio": 42.136,
+        "fin": 42.379
+      },
+      {
+        "texto": "sola",
+        "inicio": 42.379,
+        "fin": 42.682
+      },
+      {
+        "texto": "clave.",
+        "inicio": 42.682,
+        "fin": 43.047
+      }
+    ]
+  },
+  {
+    "texto": "Entre t menos una",
+    "inicio": 43.547,
+    "fin": 44.615,
+    "palabras": [
+      {
+        "texto": "Entre",
+        "inicio": 43.547,
+        "fin": 43.903
+      },
+      {
+        "texto": "t",
+        "inicio": 43.903,
+        "fin": 44.021
+      },
+      {
+        "texto": "menos",
+        "inicio": 44.021,
+        "fin": 44.377
+      },
+      {
+        "texto": "una",
+        "inicio": 44.377,
+        "fin": 44.615
+      }
+    ]
+  },
+  {
+    "texto": "y dos t menos",
+    "inicio": 44.615,
+    "fin": 45.445,
+    "palabras": [
+      {
+        "texto": "y",
+        "inicio": 44.615,
+        "fin": 44.733
+      },
+      {
+        "texto": "dos",
+        "inicio": 44.733,
+        "fin": 44.971
+      },
+      {
+        "texto": "t",
+        "inicio": 44.971,
+        "fin": 45.089
+      },
+      {
+        "texto": "menos",
+        "inicio": 45.089,
+        "fin": 45.445
+      }
+    ]
+  },
+  {
+    "texto": "una claves,",
+    "inicio": 45.445,
+    "fin": 46.098,
+    "palabras": [
+      {
+        "texto": "una",
+        "inicio": 45.445,
+        "fin": 45.682
+      },
+      {
+        "texto": "claves,",
+        "inicio": 45.682,
+        "fin": 46.098
+      }
+    ]
+  },
+  {
+    "texto": "y la raíz con",
+    "inicio": 46.098,
+    "fin": 46.928,
+    "palabras": [
+      {
+        "texto": "y",
+        "inicio": 46.098,
+        "fin": 46.216
+      },
+      {
+        "texto": "la",
+        "inicio": 46.216,
+        "fin": 46.394
+      },
+      {
+        "texto": "raíz",
+        "inicio": 46.394,
+        "fin": 46.691
+      },
+      {
+        "texto": "con",
+        "inicio": 46.691,
+        "fin": 46.928
+      }
+    ]
+  },
+  {
+    "texto": "al menos una.",
+    "inicio": 46.928,
+    "fin": 47.699,
+    "palabras": [
+      {
+        "texto": "al",
+        "inicio": 46.928,
+        "fin": 47.106
+      },
+      {
+        "texto": "menos",
+        "inicio": 47.106,
+        "fin": 47.462
+      },
+      {
+        "texto": "una.",
+        "inicio": 47.462,
+        "fin": 47.699
+      }
+    ]
+  },
+  {
+    "texto": "En el próximo:",
+    "inicio": 47.699,
+    "fin": 48.53,
+    "palabras": [
+      {
+        "texto": "En",
+        "inicio": 47.699,
+        "fin": 47.877
+      },
+      {
+        "texto": "el",
+        "inicio": 47.877,
+        "fin": 48.055
+      },
+      {
+        "texto": "próximo:",
+        "inicio": 48.055,
+        "fin": 48.53
+      }
+    ]
+  },
+  {
+    "texto": "las reglas que le",
+    "inicio": 48.53,
+    "fin": 49.598,
+    "palabras": [
+      {
+        "texto": "las",
+        "inicio": 48.53,
+        "fin": 48.767
+      },
+      {
+        "texto": "reglas",
+        "inicio": 48.767,
+        "fin": 49.182
+      },
+      {
+        "texto": "que",
+        "inicio": 49.182,
+        "fin": 49.42
+      },
+      {
+        "texto": "le",
+        "inicio": 49.42,
+        "fin": 49.598
+      }
+    ]
+  },
+  {
+    "texto": "dan forma al árbol.",
+    "inicio": 49.598,
+    "fin": 50.725,
+    "palabras": [
+      {
+        "texto": "dan",
+        "inicio": 49.598,
+        "fin": 49.835
+      },
+      {
+        "texto": "forma",
+        "inicio": 49.835,
+        "fin": 50.191
+      },
+      {
+        "texto": "al",
+        "inicio": 50.191,
+        "fin": 50.369
+      },
+      {
+        "texto": "árbol.",
+        "inicio": 50.369,
+        "fin": 50.725
+      }
+    ]
+  }
+]

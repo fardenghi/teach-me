@@ -1,0 +1,21 @@
+{
+  "name": "teach-me",
+  "version": "0.1.0",
+  "description": "Convierte el material de una materia en series de reels educativos verticales, animados y narrados.",
+  "author": { "name": "Filipo" },
+  "license": "MIT",
+  "keywords": ["video", "educacion", "reels", "hyperframes", "skill"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "teach-me",
+    "shortDescription": "Reels educativos completos a partir del material de una materia.",
+    "longDescription": "Lee apuntes, PDFs y diapositivas, arma un mapa de conceptos de toda la materia, controla que cada detalle del material quede cubierto y genera, por tema, una serie de reels 9:16 con animaciones, voz en off en español y subtítulos.",
+    "developerName": "Filipo",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write", "Execute"],
+    "defaultPrompt": [
+      "Haceme los reels del tema Árboles B con este apunte.",
+      "/teach-me todos los temas de la unidad 2"
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "voz": "ef_dora",
+  "velocidad": 1.0,
+  "escenas": [
+    {
+      "id": "gancho",
+      "inicio": 0.0,
+      "voz_inicio": 0.35,
+      "voz_fin": 5.501,
+      "frases": [
+        {
+          "id": "gancho-f1",
+          "texto": "Un nodo de un árbol B no guarda una sola clave: guarda muchas. ¿Pero cuántas, exactamente?",
+          "inicio": 0.35,
+          "fin": 5.501,
+          "cubre": []
+        }
+      ],
+      "fin": 5.751,
+      "duracion": 5.751
+    },
+    {
+      "id": "grado",
+      "inicio": 5.751,
+      "voz_inicio": 6.001,
+      "voz_fin": 12.202,
+      "frases": [
+        {
+          "id": "grado-f1",
+          "texto": "Todo depende de un número que llamamos t: el grado mínimo del árbol.",
+          "inicio": 6.001,
+          "fin": 9.812,
+          "cubre": [
+            "arbolb-claves.1"
+          ]
+        },
+        {
+          "id": "grado-f2",
+          "texto": "Y t tiene que valer por lo menos dos.",
+          "inicio": 10.032,
+          "fin": 12.202,
+          "cubre": [
+            "arbolb-claves.1"
+          ]
+        }
+      ],
+      "fin": 12.452,
+      "duracion": 6.701
+    },
+    {
+      "id": "minimo",
+      "inicio": 12.452,
+      "voz_inicio": 12.702,
+      "voz_fin": 20.374,
+      "frases": [
+        {
+          "id": "minimo-f1",
+          "texto": "Cada nodo, salvo la raíz, tiene como mínimo t menos una claves.",
+          "inicio": 12.702,
+          "fin": 16.404,
+          "cubre": [
+            "arbolb-claves.2"
+          ]
+        },
+        {
+          "id": "minimo-f2",
+          "texto": "Menos que eso no puede tener: el nodo quedaría demasiado vacío.",
+          "inicio": 16.624,
+          "fin": 20.374,
+          "cubre": [
+            "arbolb-claves.2"
+          ]
+        }
+      ],
+      "fin": 20.624,
+      "duracion": 8.172
+    },
+    {
+      "id": "maximo",
+      "inicio": 20.624,
+      "voz_inicio": 20.874,
+      "voz_fin": 28.358,
+      "frases": [
+        {
+          "id": "maximo-f1",
+          "texto": "Y como máximo, cualquier nodo, incluida la raíz, tiene dos t menos una claves.",
+          "inicio": 20.874,
+          "fin": 25.452,
+          "cubre": [
+            "arbolb-claves.3"
+          ]
+        },
+        {
+          "id": "maximo-f2",
+          "texto": "Ojo: el máximo es dos t menos una, no dos t.",
+          "inicio": 25.672,
+          "fin": 28.358,
+          "cubre": [
+            "arbolb-claves.3"
+          ]
+        }
+      ],
+      "fin": 28.608,
+      "duracion": 7.984
+    },
+    {
+      "id": "ejemplo",
+      "inicio": 28.608,
+      "voz_inicio": 28.858,
+      "voz_fin": 33.099,
+      "frases": [
+        {
+          "id": "ejemplo-f1",
+          "texto": "Por ejemplo, con t igual a tres, cada nodo tiene entre dos y cinco claves.",
+          "inicio": 28.858,
+          "fin": 33.099,
+          "cubre": [
+            "arbolb-claves.2",
+            "arbolb-claves.3"
+          ]
+        }
+      ],
+      "fin": 33.349,
+      "duracion": 4.741
+    },
+    {
+      "id": "lleno",
+      "inicio": 33.349,
+      "voz_inicio": 33.599,
+      "voz_fin": 37.322,
+      "frases": [
+        {
+          "id": "lleno-f1",
+          "texto": "Cuando un nodo llega a dos t menos una claves, decimos que está lleno.",
+          "inicio": 33.599,
+          "fin": 37.322,
+          "cubre": [
+            "arbolb-claves.5"
+          ]
+        }
+      ],
+      "fin": 37.572,
+      "duracion": 4.223
+    },
+    {
+      "id": "raiz",
+      "inicio": 37.572,
+      "voz_inicio": 37.822,
+      "voz_fin": 43.047,
+      "frases": [
+        {
+          "id": "raiz-f1",
+          "texto": "La raíz es la excepción: si el árbol no está vacío, le alcanza con tener una sola clave.",
+          "inicio": 37.822,
+          "fin": 43.047,
+          "cubre": [
+            "arbolb-claves.4"
+          ]
+        }
+      ],
+      "fin": 43.297,
+      "duracion": 5.725
+    },
+    {
+      "id": "cierre",
+      "inicio": 43.297,
+      "voz_inicio": 43.547,
+      "voz_fin": 50.725,
+      "frases": [
+        {
+          "id": "cierre-f1",
+          "texto": "Entre t menos una y dos t menos una claves, y la raíz con al menos una. En el próximo: las reglas que le dan forma al árbol.",
+          "inicio": 43.547,
+          "fin": 50.725,
+          "cubre": []
+        }
+      ],
+      "fin": 51.625,
+      "duracion": 8.328
+    }
+  ],
+  "duracion_total": 51.625
+}

@@ -1,0 +1,40 @@
+<!-- Escena "grado" · Aparece una t enorme en color de acento con la etiqueta &#x27;grado mínimo&#x27;. Al decir &#x27;por lo menos dos&#x27;, se escribe debajo la condición t ≥ 2. -->
+<template>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
+  <style>
+    #root { position: absolute; inset: 0; --fondo:#14171C;--tinta:#F2EFE6;--atenuado:#8A8F98;--acento:#FFC94A;--error:#FF6B6B;--ok:#6BD49A;--panel:#1E232B; font-family: 'Inter'; color: var(--tinta); }
+    .tit { position: absolute; left: 120px; width: 768px; text-align: center; font-family: 'Outfit'; font-weight: 800; font-size: 74px; line-height: 1.06; }
+    .lbl { position: absolute; left: 120px; width: 768px; text-align: center; font-family: 'Inter'; font-weight: 700; font-size: 42px; color: var(--atenuado); }
+    .fila { position: absolute; left: 120px; width: 768px; display: flex; justify-content: center; }
+    .nodo { display: flex; border: 3px solid var(--tinta); border-radius: 16px; background: var(--panel); overflow: hidden; }
+    .slot { width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono'; font-weight: 700; font-size: 40px; border-right: 2px solid #3A404A; }
+    .slot:last-child { border-right: none; }
+    .slot b { display: inline-block; }
+    .fx { position: absolute; left: 120px; width: 768px; text-align: center; font-size: 66px; color: var(--tinta); }
+    .fx .katex-display { margin: 0; }
+
+    #esc-grado-st { position: absolute; inset: 0; }
+    #esc-grado-t { top: 420px; font-family: 'EB Garamond'; font-style: italic; font-size: 300px; color: var(--acento); line-height: 1; }
+    #esc-grado-l { top: 760px; } #esc-grado-f { top: 880px; }
+  </style>
+  <div id="root" data-composition-id="esc-grado" data-width="1080" data-height="1920">
+    <div id="esc-grado-st">
+    <div id="esc-grado-w" style="position:absolute;inset:0">
+      <div class="tit" id="esc-grado-t">t</div>
+      <div class="lbl" id="esc-grado-l">grado mínimo</div>
+      <div class="fx" id="esc-grado-f"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></span></div>
+    </div>
+    </div>
+  </div>
+  <script>
+    const T = window.TEACHME_T["esc-grado"];
+    const at = (k, p) => T[k] + p * (T[k + "_fin"] - T[k]);
+    const tl = gsap.timeline({ paused: true });
+    const IN = (sel, t, extra) => tl.fromTo(sel, Object.assign({ opacity: 0, filter: "blur(8px)" }, extra && extra.from), Object.assign({ opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, extra && extra.to), t);
+    IN("#esc-grado-t", T.f1 + 0.1, { from: { scale: 0.7 }, to: { scale: 1, duration: 0.5, ease: "expo.out" } });
+    IN("#esc-grado-l", at("f1", 0.7));
+    IN("#esc-grado-f", at("f2", 0.55));
+    tl.to("#esc-grado-st", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, T.dur - 0.2);
+    window.__timelines["esc-grado"] = tl;
+  </script>
+</template>

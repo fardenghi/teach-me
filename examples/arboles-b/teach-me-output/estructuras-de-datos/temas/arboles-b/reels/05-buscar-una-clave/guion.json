@@ -1,0 +1,80 @@
+{
+  "tema": "arboles-b",
+  "reel": 5,
+  "de": 5,
+  "titulo": "Buscar una clave, paso a paso",
+  "voz": "ef_dora",
+  "escenas": [
+    {
+      "id": "gancho",
+      "visual": "Un árbol B de dos niveles: raíz [20, 40]; hijos [5, 12], [25, 31, 36], [48, 60]. Arriba, una lupa con 'buscar 31'.",
+      "en_pantalla": ["buscar 31"],
+      "frases": [
+        { "texto": "Queremos encontrar el treinta y uno en este árbol B. ¿Cómo bajamos?", "cubre": [] }
+      ]
+    },
+    {
+      "id": "paso1",
+      "visual": "En la raíz, un cursor recorre las claves: 20 (menor, se atenúa), 40 (primera mayor o igual, se resalta). Rótulo fijo arriba: 'Paso 1'.",
+      "en_pantalla": ["Paso 1: primera clave ≥ k"],
+      "frases": [
+        { "texto": "Paso uno: en el nodo actual, recorremos las claves hasta la primera que sea mayor o igual a la que buscamos.", "cubre": ["arbolb-busqueda.1"] },
+        { "texto": "En la raíz, veinte es menor; cuarenta es la primera mayor o igual que treinta y uno.", "cubre": ["arbolb-busqueda.1"] }
+      ]
+    },
+    {
+      "id": "paso2-3",
+      "visual": "Junto al 40 aparecen dos chequeos: '¿40 = 31?' tachado en rojo; '¿es hoja?' con un no. Rótulo: 'Pasos 2 y 3'.",
+      "en_pantalla": ["Paso 2: ¿es igual? → encontrada", "Paso 3: si es hoja → no está"],
+      "frases": [
+        { "texto": "Paso dos: si esa clave es igual a la buscada, la encontramos.", "cubre": ["arbolb-busqueda.2"] },
+        { "texto": "Paso tres: si no es igual y el nodo es una hoja, la clave no está en el árbol.", "cubre": ["arbolb-busqueda.3"] },
+        { "texto": "Acá cuarenta no es treinta y uno, y la raíz no es hoja. Seguimos.", "cubre": ["arbolb-busqueda.2", "arbolb-busqueda.3"] }
+      ]
+    },
+    {
+      "id": "paso4",
+      "visual": "Desde el hueco a la izquierda del 40 baja una flecha al hijo [25, 31, 36]. Al costado, una nota chica: 'si todas son menores → último hijo'. Rótulo: 'Paso 4'.",
+      "en_pantalla": ["Paso 4: bajar al hijo izquierdo de esa clave", "si todas son menores → último hijo"],
+      "frases": [
+        { "texto": "Paso cuatro: bajamos al hijo que está a la izquierda de esa clave, y repetimos.", "cubre": ["arbolb-busqueda.4"] },
+        { "texto": "Si todas las claves del nodo fueran menores, bajaríamos al último hijo.", "cubre": ["arbolb-busqueda.4"] }
+      ]
+    },
+    {
+      "id": "encontrada",
+      "visual": "En el hijo, el cursor pasa por 25 y se detiene en 31: igual. El 31 se ilumina en verde: 'encontrada'.",
+      "en_pantalla": ["31 ✓"],
+      "frases": [
+        { "texto": "En el hijo, veinticinco es menor y el siguiente es treinta y uno: igual. Encontrada.", "cubre": ["arbolb-busqueda.1", "arbolb-busqueda.2"] }
+      ]
+    },
+    {
+      "id": "costo-disco",
+      "visual": "Al lado del recorrido, un contador de accesos a disco que sumó uno por nivel (2). Debajo, la expresión O(h) = O(log_t n).",
+      "en_pantalla": ["1 nivel = 1 acceso", "O(h) = O(log_t n) accesos"],
+      "formulas": { "costo": "O(h) = O(\\log_t n)" },
+      "frases": [
+        { "texto": "Cada nivel que bajamos es un acceso a disco, así que la búsqueda hace del orden de la altura: o de logaritmo en base t de ene accesos.", "cubre": ["arbolb-busqueda.5"] }
+      ]
+    },
+    {
+      "id": "costo-cpu",
+      "visual": "Zoom dentro de un nodo ya cargado en memoria: las comparaciones aparecen como pequeños ticks rápidos. Etiquetas: 'O(t) recorriendo', 'O(log t) con búsqueda binaria', 'baratas: el nodo ya está en memoria'.",
+      "en_pantalla": ["O(t) comparaciones", "O(log t) con búsqueda binaria", "baratas: ya está en memoria"],
+      "frases": [
+        { "texto": "Adentro de cada nodo hacemos del orden de t comparaciones, o logaritmo de t si usamos búsqueda binaria.", "cubre": ["arbolb-busqueda.6"] },
+        { "texto": "Y son baratas, porque el nodo ya está en memoria.", "cubre": ["arbolb-busqueda.6"] }
+      ]
+    },
+    {
+      "id": "cierre",
+      "visual": "El recorrido completo queda dibujado. Línea grande: 'Pocos accesos a disco, comparaciones baratas'. Debajo: 'Fin del tema: Árboles B'.",
+      "en_pantalla": ["Pocos accesos, comparaciones baratas", "Fin: Árboles B"],
+      "frases": [
+        { "texto": "Pocos accesos a disco y comparaciones baratas en memoria: por eso los árboles B están detrás de las bases de datos y los sistemas de archivos.", "cubre": [] }
+      ]
+    }
+  ],
+  "cierre": "Fin del tema."
+}

@@ -1,0 +1,39 @@
+<!-- Escena "gancho" · Un nodo ancho, como un bloque de disco, con casilleros vacíos. Título grande: &#x27;¿Cuántas claves entran en un nodo?&#x27;. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; --fondo:#14171C;--tinta:#F2EFE6;--atenuado:#8A8F98;--acento:#FFC94A;--error:#FF6B6B;--ok:#6BD49A;--panel:#1E232B; font-family: 'Inter'; color: var(--tinta); }
+    .tit { position: absolute; left: 120px; width: 768px; text-align: center; font-family: 'Outfit'; font-weight: 800; font-size: 74px; line-height: 1.06; }
+    .lbl { position: absolute; left: 120px; width: 768px; text-align: center; font-family: 'Inter'; font-weight: 700; font-size: 42px; color: var(--atenuado); }
+    .fila { position: absolute; left: 120px; width: 768px; display: flex; justify-content: center; }
+    .nodo { display: flex; border: 3px solid var(--tinta); border-radius: 16px; background: var(--panel); overflow: hidden; }
+    .slot { width: 104px; height: 104px; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono'; font-weight: 700; font-size: 40px; border-right: 2px solid #3A404A; }
+    .slot:last-child { border-right: none; }
+    .slot b { display: inline-block; }
+    .fx { position: absolute; left: 120px; width: 768px; text-align: center; font-size: 66px; color: var(--tinta); }
+    .fx .katex-display { margin: 0; }
+
+    #esc-gancho-st { position: absolute; inset: 0; }
+    #esc-gancho-w .q b { opacity: 0; } #esc-gancho-t { top: 400px; } #esc-gancho-n { top: 760px; }
+  </style>
+  <div id="root" data-composition-id="esc-gancho" data-width="1080" data-height="1920">
+    <div id="esc-gancho-st">
+    <div id="esc-gancho-w" style="position:absolute;inset:0">
+      <div class="tit" id="esc-gancho-t">¿Cuántas claves<br>entran en un <span style="color:var(--acento)">nodo</span>?</div>
+      <div class="fila" id="esc-gancho-n"><div class="nodo"><div class="slot q"><b>?</b></div><div class="slot q"><b>?</b></div><div class="slot q"><b>?</b></div><div class="slot q"><b>?</b></div><div class="slot q"><b>?</b></div></div></div>
+      <div class="lbl" id="esc-gancho-l" style="top:900px">1 nodo = 1 bloque de disco</div>
+    </div>
+    </div>
+  </div>
+  <script>
+    const T = window.TEACHME_T["esc-gancho"];
+    const at = (k, p) => T[k] + p * (T[k + "_fin"] - T[k]);
+    const tl = gsap.timeline({ paused: true });
+    const IN = (sel, t, extra) => tl.fromTo(sel, Object.assign({ opacity: 0, filter: "blur(8px)" }, extra && extra.from), Object.assign({ opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, extra && extra.to), t);
+    tl.set(["#esc-gancho-t", "#esc-gancho-n"], { opacity: 1 }, 0);
+    tl.fromTo("#esc-gancho-w .q b", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(1.6)", stagger: 0.08 }, at("f1", 0.5));
+    IN("#esc-gancho-l", at("f1", 0.62));
+    tl.to("#esc-gancho-w .q b", { color: "#FFC94A", duration: 0.15, stagger: 0.05 }, at("f1", 0.8));
+    tl.to("#esc-gancho-st", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, T.dur - 0.2);
+    window.__timelines["esc-gancho"] = tl;
+  </script>
+</template>

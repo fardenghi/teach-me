@@ -1,0 +1,12 @@
+{
+  "name": "teach-me",
+  "description": "Pasale el material de una materia y te devuelve reels que explican cada tema completo.",
+  "owner": { "name": "Filipo" },
+  "plugins": [
+    {
+      "name": "teach-me",
+      "source": "./",
+      "description": "Series de reels educativos 9:16 a partir de apuntes, PDFs y diapositivas. Incluye /teach-me."
+    }
+  ]
+}

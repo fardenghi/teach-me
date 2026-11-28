@@ -1,0 +1,15 @@
+{
+  "fondo": "#14171C",
+  "tinta": "#F2EFE6",
+  "atenuado": "#8A8F98",
+  "acento": "#FFC94A",
+  "error": "#FF6B6B",
+  "ok": "#6BD49A",
+  "panel": "#1E232B",
+  "fuente_titulos": "Outfit",
+  "fuente_texto": "Inter",
+  "fuente_mono": "JetBrains Mono",
+  "subtitulos": { "tam": 50, "y_base": 1236, "banda": true },
+  "chip": { "y": 296, "tam": 30 },
+  "musica_volumen": 0.12
+}

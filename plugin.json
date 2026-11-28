@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "teach-me",
+  "version": "0.1.0",
+  "description": "Convierte el material de una materia en series de reels educativos verticales, animados y narrados. Ships /teach-me (Hyperframes).",
+  "author": { "name": "Filipo" },
+  "license": "MIT",
+  "keywords": ["video", "educacion", "reels", "hyperframes", "skill"]
+}
