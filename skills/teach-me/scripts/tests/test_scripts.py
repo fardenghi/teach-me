@@ -240,3 +240,134 @@ def test_armar_reel(tmp_path):
     stub.write_text("<template>mío</template>")
     assert armar_reel.main([str(rd)]) == 0
     assert stub.read_text() == "<template>mío</template>"  # no pisa escenas
+
+
+# ---------------------------------------------------------------- ElevenLabs (HTTP simulado)
+
+import io  # noqa: E402
+import urllib.error  # noqa: E402
+
+import tts_elevenlabs as el  # noqa: E402
+
+
+class _Resp(io.BytesIO):
+    headers = {}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def _pcm(segundos, amp=8000):
+    import array
+    import math
+    n = int(segundos * el.SR)
+    sil = [0] * int(0.1 * el.SR)
+    return array.array("h", sil + [int(amp * math.sin(i / 5)) for i in range(n)] + sil).tobytes()
+
+
+@pytest.fixture
+def api(monkeypatch):
+    """Simula la API: registra los pedidos y devuelve PCM proporcional al texto."""
+    pedidos = []
+
+    def urlopen(req, timeout=None):
+        cuerpo = json.loads(req.data) if req.data else None
+        pedidos.append({"url": req.full_url, "metodo": req.get_method(),
+                        "key": req.get_header("Xi-api-key"), "cuerpo": cuerpo})
+        if req.full_url.endswith("/voices"):
+            return _Resp(json.dumps({"voices": [
+                {"voice_id": "A" * 20, "name": "Valentina"}, {"voice_id": "B" * 20, "name": "Mateo"}]}).encode())
+        return _Resp(_pcm(0.05 * len(cuerpo["text"].split())))
+
+    monkeypatch.setattr(el.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(el.time, "sleep", lambda s: None)
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "sk_prueba")
+    return pedidos
+
+
+def test_api_key_env_dotenv_y_faltante(tmp_path, monkeypatch):
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "sk_env")
+    assert el.cargar_api_key() == "sk_env"
+    monkeypatch.delenv("ELEVENLABS_API_KEY")
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    sub = tmp_path / "proyecto" / "sub"
+    sub.mkdir(parents=True)
+    (tmp_path / "proyecto" / ".env").write_text("OTRA=1\nexport ELEVENLABS_API_KEY='sk_dotenv'\n")
+    monkeypatch.chdir(sub)
+    assert el.cargar_api_key() == "sk_dotenv"
+    (tmp_path / "proyecto" / ".env").unlink()
+    with pytest.raises(SystemExit, match="Falta la API key"):
+        el.cargar_api_key()
+
+
+def test_resolver_voz(api):
+    assert el.resolver_voz("valentina", "k") == "A" * 20
+    assert el.resolver_voz("Mat", "k") == "B" * 20
+    assert el.resolver_voz("C" * 20, "k") == "C" * 20
+    with pytest.raises(SystemExit, match="No hay ninguna voz"):
+        el.resolver_voz("Pepe", "k")
+
+
+def test_sintetizar_pide_pcm_y_escribe_wav(api, tmp_path):
+    d = tmp_path / "f.wav"
+    el.sintetizar("hola que tal", "A" * 20, d, "sk_prueba", velocidad=1.1, texto_previo="antes")
+    p = api[-1]
+    assert "output_format=pcm_24000" in p["url"] and p["key"] == "sk_prueba"
+    assert p["cuerpo"]["previous_text"] == "antes" and "next_text" not in p["cuerpo"]
+    assert p["cuerpo"]["voice_settings"] == {"speed": 1.1}
+    with wave.open(str(d)) as w:
+        assert w.getframerate() == 24000 and w.getnchannels() == 1 and w.getnframes() > 0
+
+
+def test_errores_http(monkeypatch, tmp_path):
+    llamadas = {"n": 0}
+
+    def urlopen(req, timeout=None):
+        llamadas["n"] += 1
+        if llamadas["n"] == 1:
+            raise urllib.error.HTTPError(req.full_url, 429, "rate", {}, io.BytesIO(b"{}"))
+        return _Resp(_pcm(0.2))
+
+    monkeypatch.setattr(el.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(el.time, "sleep", lambda s: None)
+    el.sintetizar("hola", "A" * 20, tmp_path / "a.wav", "k")
+    assert llamadas["n"] == 2  # reintentó después del 429
+
+    def no_autorizado(req, timeout=None):
+        raise urllib.error.HTTPError(req.full_url, 401, "no", {}, io.BytesIO(b"{}"))
+
+    monkeypatch.setattr(el.urllib.request, "urlopen", no_autorizado)
+    with pytest.raises(SystemExit, match="401"):
+        el.sintetizar("hola", "A" * 20, tmp_path / "b.wav", "k")
+
+
+def test_voz_con_elevenlabs(api, tmp_path):
+    g = {"voz": "Valentina", "motor": "elevenlabs", "escenas": [
+        {"id": "a", "frases": [{"texto": "uno dos tres"}, {"texto": "cuatro cinco"}]},
+        {"id": "b", "frases": [{"texto": "seis siete ocho nueve"}]},
+    ]}
+    gp = tmp_path / "guion.json"
+    gp.write_text(json.dumps(g))
+    out = tmp_path / "voz"
+    assert voz.main([str(gp), "--out", str(out)]) == 0
+    tts = [p for p in api if "/text-to-speech/" in p["url"]]
+    assert len(tts) == 3 and all(("A" * 20) in p["url"] for p in tts)
+    assert tts[1]["cuerpo"]["previous_text"] == "uno dos tres"
+    assert tts[1]["cuerpo"]["next_text"] == "seis siete ocho nueve"
+    t = json.loads((out / "tiempos.json").read_text())
+    assert t["motor"] == "elevenlabs" and t["modelo"] == el.MODELO_DEFECTO
+    assert "sk_prueba" not in (out / "tiempos.json").read_text()
+    # segunda corrida: todo sale de la caché
+    n = len(api)
+    assert voz.main([str(gp), "--out", str(out)]) == 0
+    assert len([p for p in api[n:] if "/text-to-speech/" in p["url"]]) == 0
+
+
+def test_elevenlabs_exige_voz(api, tmp_path):
+    gp = tmp_path / "guion.json"
+    gp.write_text(json.dumps({"escenas": [{"id": "a", "frases": [{"texto": "hola"}]}]}))
+    with pytest.raises(SystemExit, match="--voz"):
+        voz.main([str(gp), "--out", str(tmp_path / "v"), "--motor", "elevenlabs"])

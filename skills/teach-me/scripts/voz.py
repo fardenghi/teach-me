@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Genera la voz en off de un reel y sus tiempos exactos.
 
-Sintetiza cada frase del guion por separado con Kokoro (vía
-`hyperframes tts`), recorta el silencio de los bordes, las une con pausas
-fijas y escribe:
+Sintetiza cada frase del guion por separado, con Kokoro (local, gratis,
+vía `hyperframes tts`) o con ElevenLabs (API paga, más natural), recorta el
+silencio de los bordes, las une con pausas fijas y escribe:
 
   <out>/voz.wav          la pista completa (24 kHz mono)
   <out>/tiempos.json     inicio/fin de cada escena y de cada frase
@@ -17,9 +17,12 @@ subtítulos).
 
 Uso:
   python3 voz.py guion.json --out composition/assets/voz [--voz ef_dora] [--velocidad 1.0]
+  python3 voz.py guion.json --out composition/assets/voz --motor elevenlabs --voz <nombre-o-id>
 
 Variables de entorno:
-  HYPERFRAMES_CMD  comando para invocar la CLI (por defecto "npx -y hyperframes")
+  HYPERFRAMES_CMD     comando para invocar la CLI (por defecto "npx -y hyperframes")
+  ELEVENLABS_API_KEY  key de ElevenLabs (o .env / ~/.config/teach-me/elevenlabs.key;
+                      ver tts_elevenlabs.py)
 """
 from __future__ import annotations
 
@@ -45,7 +48,11 @@ UMBRAL = 350        # amplitud (int16) bajo la cual se considera silencio
 MARGEN = 0.04       # segundos de aire que se dejan al recortar
 
 
+MOTORES = ("kokoro", "elevenlabs")
+
+
 def sintetizar(texto: str, voz: str, velocidad: float, destino: Path) -> None:
+    """Kokoro vía `hyperframes tts`."""
     cmd = shlex.split(os.environ.get("HYPERFRAMES_CMD", "npx -y hyperframes"))
     with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as f:
         f.write(texto)
@@ -150,17 +157,31 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("guion", type=Path)
     ap.add_argument("--out", type=Path, required=True)
-    ap.add_argument("--voz", help=f"voz de Kokoro en español: {', '.join(VOCES_ES)}")
+    ap.add_argument("--motor", choices=MOTORES, help="kokoro (por defecto) o elevenlabs")
+    ap.add_argument("--voz", help=f"Kokoro: {', '.join(VOCES_ES)}. ElevenLabs: nombre o voice_id de tu cuenta")
+    ap.add_argument("--modelo", help="modelo de ElevenLabs (por defecto eleven_multilingual_v2)")
     ap.add_argument("--velocidad", type=float)
     ap.add_argument("--lufs", type=float, default=-16.0, help="loudness objetivo (redes: −16 a −14)")
     ap.add_argument("--cache", type=Path, help="carpeta de caché de frases (por defecto <out>/.cache)")
     a = ap.parse_args(argv)
 
     g = json.loads(a.guion.read_text(encoding="utf-8"))
-    voz = a.voz or g.get("voz") or "ef_dora"
+    motor = a.motor or g.get("motor") or "kokoro"
     vel = a.velocidad or g.get("velocidad") or 1.0
-    if voz not in VOCES_ES:
-        print(f"aviso: {voz} no es una de las voces en español conocidas {VOCES_ES}", file=sys.stderr)
+    modelo = None
+    if motor == "elevenlabs":
+        import tts_elevenlabs as el
+        voz_pedida = a.voz or g.get("voz")
+        if not voz_pedida or voz_pedida in VOCES_ES:
+            raise SystemExit("Con --motor elevenlabs pasá --voz <nombre-o-id> de tu cuenta "
+                             "(python3 tts_elevenlabs.py --listar-voces)")
+        key = el.cargar_api_key()
+        voz = el.resolver_voz(voz_pedida, key)
+        modelo = a.modelo or g.get("modelo") or el.MODELO_DEFECTO
+    else:
+        voz = a.voz or g.get("voz") or "ef_dora"
+        if voz not in VOCES_ES:
+            print(f"aviso: {voz} no es una de las voces en español conocidas {VOCES_ES}", file=sys.stderr)
     a.out.mkdir(parents=True, exist_ok=True)
     cache = a.cache or (a.out / ".cache")
     cache.mkdir(parents=True, exist_ok=True)
@@ -168,7 +189,26 @@ def main(argv=None) -> int:
     pista = array.array("h")
     sr_ref = None
     t = 0.0
-    tiempos = {"voz": voz, "velocidad": vel, "escenas": []}
+    tiempos = {"motor": motor, "voz": voz, "velocidad": vel, "escenas": []}
+    if modelo:
+        tiempos["modelo"] = modelo
+
+    # todas las frases en orden, para darle a ElevenLabs el contexto de las vecinas
+    todas = [(f.get("texto") or "").strip() for e in (g.get("escenas") or []) for f in (e.get("frases") or [])]
+    todas = [x for x in todas if x]
+    pos = 0
+
+    def clave(texto: str, previo: str, siguiente: str) -> str:
+        if motor == "kokoro":
+            base = f"{voz}|{vel}|{texto}"  # compatible con la caché anterior
+        else:
+            base = f"elevenlabs|{modelo}|{voz}|{vel}|{previo}|{texto}|{siguiente}"
+        return hashlib.sha1(base.encode()).hexdigest()[:16]
+
+    if motor == "elevenlabs":
+        pend = sum(len(x) for i, x in enumerate(todas)
+                   if not (cache / f"{clave(x, todas[i - 1] if i else '', todas[i + 1] if i + 1 < len(todas) else '')}.wav").exists())
+        print(f"ElevenLabs ({modelo}): {pend} caracteres a sintetizar (el resto está en caché)", file=sys.stderr)
     subs = []
 
     def agregar(m: array.array) -> None:
@@ -183,11 +223,18 @@ def main(argv=None) -> int:
             texto = (f.get("texto") or "").strip()
             if not texto:
                 continue
-            h = hashlib.sha1(f"{voz}|{vel}|{texto}".encode()).hexdigest()[:16]
-            wav = cache / f"{h}.wav"
+            previo = todas[pos - 1] if pos > 0 else ""
+            siguiente = todas[pos + 1] if pos + 1 < len(todas) else ""
+            pos += 1
+            wav = cache / f"{clave(texto, previo, siguiente)}.wav"
             if not wav.exists():
                 print(f"  sintetizando {e.get('id')}.{jf + 1}: {texto[:50]}…", file=sys.stderr)
-                sintetizar(texto, voz, vel, wav)
+                if motor == "elevenlabs":
+                    tmp = wav.with_suffix(".tmp.wav")
+                    el.sintetizar(texto, voz, tmp, key, modelo, vel, previo or None, siguiente or None)
+                    tmp.replace(wav)
+                else:
+                    sintetizar(texto, voz, vel, wav)
             m, sr = leer(wav)
             if sr_ref is None:
                 sr_ref = sr

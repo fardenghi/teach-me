@@ -35,12 +35,28 @@ teach-me-output/<materia>/
 
 ## Instalación
 
-Requisitos: Node 22+, FFmpeg, Python 3.10+, y Kokoro para la voz:
+Requisitos: Node 22+, FFmpeg, Python 3.10+, y un motor de voz.
 
 ```bash
-pip install kokoro-onnx soundfile
 npx hyperframes skills          # instala las skills de Hyperframes para tu agente
 npx hyperframes doctor          # chequea Chrome, FFmpeg y TTS
+```
+
+**Voz con Kokoro** (por defecto, local y gratis): `pip install kokoro-onnx soundfile`.
+
+**Voz con ElevenLabs** (más natural, paga por caracteres): cargá tu API key de una de estas formas:
+
+```bash
+export ELEVENLABS_API_KEY=sk_...                                   # en la sesión
+echo 'ELEVENLABS_API_KEY=sk_...' >> .env                           # en el proyecto (.env está en .gitignore)
+mkdir -p ~/.config/teach-me && echo sk_... > ~/.config/teach-me/elevenlabs.key   # global
+```
+
+y elegí una voz de tu cuenta:
+
+```bash
+python3 skills/teach-me/scripts/tts_elevenlabs.py --listar-voces
+python3 skills/teach-me/scripts/tts_elevenlabs.py --probar "Hola, esto es una prueba." --voz "<nombre>"
 ```
 
 La skill, en Claude Code :
@@ -59,14 +75,17 @@ O copiando la carpeta: `cp -r skills/teach-me ~/.claude/skills/` (o `~/.agents/s
 ```
 /teach-me "Normalización"                          # un tema, material del directorio actual
 /teach-me "Árboles B" "Hashing" material=./apuntes  # varios temas
-/teach-me todos los temas --voz em_alex             # voz masculina
+/teach-me todos los temas --voz em_alex             # voz masculina de Kokoro
+/teach-me "Hashing" --motor elevenlabs --voz "Valentina"   # voz de ElevenLabs
 /teach-me "Hashing" --solo-plan                     # ver el plan antes de renderizar
 /teach-me "Hashing" --reel 3                        # rehacer un reel
 ```
 
 | Opción | Valores | Por defecto |
 |---|---|---|
-| `--voz` | `ef_dora`, `em_alex`, `em_santa` | `ef_dora` |
+| `--motor` | `kokoro`, `elevenlabs` | `kokoro` |
+| `--voz` | Kokoro: `ef_dora`, `em_alex`, `em_santa` · ElevenLabs: nombre o `voice_id` | `ef_dora` |
+| `--modelo` | modelo de ElevenLabs | `eleven_multilingual_v2` |
 | `--velocidad` | 0.8–1.3 | 1.0 |
 | `--musica <archivo>` | cama musical propia | sin música |
 | `--estilo "<dirección>"` | "pizarrón", "minimalista claro", "cuaderno"… | según la materia |
@@ -86,7 +105,8 @@ Todos en `skills/teach-me/scripts/`, sin dependencias fuera de la biblioteca est
 
 - `extraer_material.py`: PDF/PPTX/DOCX/MD/HTML a texto con marcas de página; marca las páginas que hay que mirar como imagen (`pdftotext` o `pypdf`, `python-pptx`, `python-docx`).
 - `cobertura.py`: valida el mapa, el plan y los guiones; escribe `cobertura.md`.
-- `voz.py`: voz frase por frase con `hyperframes tts`, tiempos exactos, subtítulos y normalización a −16 LUFS.
+- `voz.py`: voz frase por frase (Kokoro vía `hyperframes tts`, o ElevenLabs), tiempos exactos, subtítulos y normalización a −16 LUFS.
+- `tts_elevenlabs.py`: cliente de ElevenLabs (carga de la API key, voces, contexto entre frases, reintentos); también lista voces y hace pruebas.
 - `armar_reel.py`: proyecto Hyperframes del reel (escenas en su tiempo, voz, subtítulos con la palabra activa resaltada, chip "Tema · n/N").
 - `formulas.mjs`: LaTeX a HTML con KaTeX (se instala solo en `~/.cache/teach-me`).
 
@@ -94,4 +114,4 @@ Tests: `python3 -m pytest skills/teach-me/scripts/tests -q`.
 
 ## Licencia
 
-MIT. Voz: Kokoro-82M (Apache 2.0), vía Hyperframes. Fórmulas: KaTeX (MIT).
+MIT. Voz: Kokoro-82M (Apache 2.0), vía Hyperframes, o ElevenLabs (según los términos de tu cuenta). Fórmulas: KaTeX (MIT).

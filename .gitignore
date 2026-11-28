@@ -6,3 +6,7 @@ node_modules/
 .DS_Store
 # salidas de corridas reales (el ejemplo sí se versiona)
 /teach-me-output/
+# secretos
+.env
+.env.*
+*.key

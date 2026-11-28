@@ -6,12 +6,16 @@ Por cada reel, en este orden: voz → esqueleto → fórmulas → escenas → ch
 
 ```bash
 python3 <skill-dir>/scripts/voz.py <reel-dir>/guion.json --out <reel-dir>/composition/assets/voz [--voz ef_dora] [--velocidad 1.0]
+# con ElevenLabs:
+python3 <skill-dir>/scripts/voz.py <reel-dir>/guion.json --out <reel-dir>/composition/assets/voz --motor elevenlabs --voz "<nombre-o-id>"
 ```
 
-- Sintetiza **cada frase por separado** con Kokoro (`hyperframes tts`), recorta el silencio, las une con pausas fijas (0.22 s entre frases, 0.5 s entre escenas) y normaliza a −16 LUFS.
+- Sintetiza **cada frase por separado** con Kokoro (`hyperframes tts`) o ElevenLabs, recorta el silencio, las une con pausas fijas (0.22 s entre frases, 0.5 s entre escenas) y normaliza a −16 LUFS.
 - Escribe `voz.wav`, `tiempos.json` (inicio y fin exactos de cada escena y frase) y `subtitulos.json` (grupos de 2–4 palabras).
 - Cachea por frase: si cambiás una frase del guion, solo se regenera esa.
-- Voces en español: `ef_dora` (femenina), `em_alex`, `em_santa` (masculinas). Usá la misma en toda la serie (`estilo.md`).
+- Kokoro, voces en español: `ef_dora` (femenina), `em_alex`, `em_santa` (masculinas).
+- ElevenLabs: cualquier voz de la cuenta (nombre o `voice_id`), modelo `eleven_multilingual_v2` por defecto (`--modelo` para otro). A cada frase le pasa la anterior y la siguiente como contexto, así la entonación queda continua aunque se generen por separado, y usa una semilla fija. Antes de sintetizar imprime cuántos caracteres va a gastar (lo que está en caché no se vuelve a pedir). Cambiar una frase regenera también sus dos vecinas, porque su contexto cambió.
+- Usá el mismo motor y la misma voz en toda la serie (`estilo.md`). `motor`, `voz` y `modelo` también se pueden fijar en el `guion.json`.
 - Si el reel supera los 95 s, partilo en el plan (paso 2): no aceleres la voz por encima de 1.15.
 
 ## 2. Esqueleto

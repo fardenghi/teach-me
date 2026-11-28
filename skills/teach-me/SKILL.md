@@ -22,7 +22,9 @@ Le pasás el material de una materia y los temas que querés; te devuelve, por c
 |---|---|---|
 | temas | nombres libres; `todos` = todos los del material | se preguntan si no hay ninguno |
 | `material=` | archivos o carpetas | el directorio actual |
-| `--voz` | `ef_dora`, `em_alex`, `em_santa` (Kokoro, español) | `ef_dora` |
+| `--motor` | `kokoro` (local, gratis) o `elevenlabs` (API paga, más natural) | `kokoro` |
+| `--voz` | Kokoro: `ef_dora`, `em_alex`, `em_santa`. ElevenLabs: nombre o `voice_id` de una voz de la cuenta | `ef_dora` |
+| `--modelo` | modelo de ElevenLabs | `eleven_multilingual_v2` |
 | `--velocidad` | 0.8–1.3 | 1.0 |
 | `--musica <archivo>` | un mp3/wav propio para la cama musical | sin música |
 | `--estilo "<dirección>"` | dirección visual libre ("pizarrón", "minimalista oscuro", "cuaderno") | se infiere de la materia |
@@ -65,7 +67,12 @@ teach-me-output/<materia>/
 
 ## Requisitos
 
-Node 22+, FFmpeg, Python 3.10+, la CLI de Hyperframes (`npx hyperframes`) con sus skills, y Kokoro para la voz: `pip install kokoro-onnx soundfile`. Antes de empezar corré `npx hyperframes doctor` y probá la voz con una frase corta. Si falta algo, pedí permiso antes de instalar y preferí opciones que no toquen el sistema (`uv run --with …`, `npx -y …`).
+Node 22+, FFmpeg, Python 3.10+, la CLI de Hyperframes (`npx hyperframes`) con sus skills, y un motor de voz:
+
+- **Kokoro** (por defecto, local): `pip install kokoro-onnx soundfile`.
+- **ElevenLabs**: una API key en `ELEVENLABS_API_KEY`, en un `.env` del proyecto o en `~/.config/teach-me/elevenlabs.key`. Nunca le pidas la key al usuario en el chat ni la escribas en archivos versionados; si falta, decile cómo cargarla. `python3 <skill-dir>/scripts/tts_elevenlabs.py --listar-voces` muestra las voces de su cuenta.
+
+Antes de empezar corré `npx hyperframes doctor` y probá la voz con una frase corta (con ElevenLabs: `tts_elevenlabs.py --probar "…" --voz <voz>`). Si falta algo, pedí permiso antes de instalar y preferí opciones que no toquen el sistema (`uv run --with …`, `npx -y …`).
 
 ---
 

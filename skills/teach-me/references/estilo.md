@@ -35,7 +35,8 @@ Pizarrón oscuro, trazos de tiza limpios, acentos en amarillo. Serio pero cercan
 - Cierre: la idea en una línea + "Próximo: …" (o "Fin del tema" en el último).
 
 ## Voz
-- ef_dora, velocidad 1.0
+- kokoro · ef_dora · velocidad 1.0
+  (o: elevenlabs · "<nombre de la voz>" · eleven_multilingual_v2 · velocidad 1.0)
 
 ## Música
 - ninguna  |  <archivo> a 0.12 debajo de la voz
