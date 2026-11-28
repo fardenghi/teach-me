@@ -49,7 +49,7 @@ En Codex: `codex plugin marketplace add fardenghi/teach-me`.
 **2. La CLI `reelify`** (las herramientas que usa el plugin: extraer texto, cobertura, voz, armado del reel, fórmulas). Si no la instalás, el agente te la ofrece la primera vez:
 
 ```bash
-uv tool install "reelify[material] @ git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli"
+uv tool install "reelify[material] @ git+https://github.com/fardenghi/teach-me@67df583ef7a43f9d4400dfcc0ebb77bfe02b1c17#subdirectory=cli"
 ```
 
 **3. Hyperframes y la voz:**

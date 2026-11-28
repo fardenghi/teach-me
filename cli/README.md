@@ -3,8 +3,8 @@
 Las herramientas deterministas que usa la skill `reelify-class`. Se instalan aparte del plugin.
 
 ```bash
-uv tool install "git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli"
-# o: pipx install "git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli"
+uv tool install "git+https://github.com/fardenghi/teach-me@67df583ef7a43f9d4400dfcc0ebb77bfe02b1c17#subdirectory=cli"
+# o: pipx install "git+https://github.com/fardenghi/teach-me@67df583ef7a43f9d4400dfcc0ebb77bfe02b1c17#subdirectory=cli"
 reelify --help
 ```
 

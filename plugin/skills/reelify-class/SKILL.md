@@ -69,14 +69,14 @@ Las tareas mecánicas (extraer texto, controlar cobertura, generar la voz, armar
 
 Node 22+, FFmpeg, Python 3.10+, la CLI de Hyperframes (`npx hyperframes`) con sus skills, la CLI `reelify` y un motor de voz.
 
-**CLI `reelify`.** Primero fijate si ya está: `reelify --version`. Si no está, pedile permiso al usuario para instalarla (es código que se baja de GitHub) y usá esta versión fija:
+**CLI `reelify`.** Primero fijate si ya está: `reelify --version`. Si no está, pedile permiso al usuario para instalarla (es código que se baja de GitHub) y usá esta versión fija (un commit exacto del repo, para que no cambie sin aviso):
 
 ```bash
-uv tool install "reelify[material] @ git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli"
-# sin uv:  pipx install "reelify[material] @ git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli"
+uv tool install "reelify[material] @ git+https://github.com/fardenghi/teach-me@67df583ef7a43f9d4400dfcc0ebb77bfe02b1c17#subdirectory=cli"
+# sin uv:  pipx install "reelify[material] @ git+https://github.com/fardenghi/teach-me@67df583ef7a43f9d4400dfcc0ebb77bfe02b1c17#subdirectory=cli"
 ```
 
-Si el usuario no quiere instalar nada global, cada comando se puede correr como `uvx --from "reelify[material] @ git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli" reelify …`. En este archivo y en las referencias, `reelify …` significa cualquiera de las dos formas.
+Si el usuario no quiere instalar nada global, cada comando se puede correr como `uvx --from "reelify[material] @ git+https://github.com/fardenghi/teach-me@67df583ef7a43f9d4400dfcc0ebb77bfe02b1c17#subdirectory=cli" reelify …`. En este archivo y en las referencias, `reelify …` significa cualquiera de las dos formas.
 
 Motor de voz:
 
