@@ -7,7 +7,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pytest
+      - run: pip install pytest ./cli
       - run: python -m pytest tests -q
       - name: Ejemplo pasa el gate de cobertura
-        run: python plugin/skills/reelify-class/scripts/cobertura.py examples/arboles-b/reelify-output/estructuras-de-datos --tema arboles-b --guiones
+        run: reelify cobertura examples/arboles-b/reelify-output/estructuras-de-datos --tema arboles-b --guiones
+      - name: El plugin es solo Markdown, JSON e imágenes
+        run: |
+          if find plugin -type f ! \( -name '*.md' -o -name '*.json' -o -name '*.png' \) | grep .; then exit 1; fi

@@ -14,7 +14,7 @@ fórmulas como imagen) se listan en fuentes.json como "revisar_visual":
 el agente tiene que mirarlas como imagen para no perder contenido.
 
 Uso:
-  python3 extraer_material.py <archivo-o-carpeta>... --out reelify-output/<materia>/material
+  reelify material <archivo-o-carpeta>... --out reelify-output/<materia>/material
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ POCO_TEXTO = 80  # caracteres; menos que esto en una página = revisar como imag
 
 def falta(lib: str, pip: str) -> None:
     raise SystemExit(f"Falta {lib}. Instalalo con: pip install {pip}  "
-                     f"(o corré este script con: uv run --with {pip} python3 extraer_material.py …)")
+                     f"(o corré este script con: uv run --with {pip} reelify material …)")
 
 
 def pdf_paginas(p: Path) -> list[str]:

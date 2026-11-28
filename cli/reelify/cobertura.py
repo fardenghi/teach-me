@@ -5,8 +5,8 @@ inventar ids y respetando el orden de prerrequisitos. Es el gate que evita
 que los videos se conviertan en un resumen genérico.
 
 Uso:
-  python3 cobertura.py <materia-dir> --tema <tema-id> [--guiones] [--reporte cobertura.md]
-  python3 cobertura.py <materia-dir> --solo-mapa
+  reelify cobertura <materia-dir> --tema <tema-id> [--guiones] [--reporte cobertura.md]
+  reelify cobertura <materia-dir> --solo-mapa
 
 <materia-dir> es reelify-output/<materia>/ y contiene:
   conceptos.json                      mapa de conceptos de toda la materia

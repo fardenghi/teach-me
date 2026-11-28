@@ -1,6 +1,6 @@
 # Paso 3 — Guiones
 
-Un `guion.json` por reel. Es el contrato entre lo que se enseña y lo que se ve: la composición se arma escena por escena desde acá, y `voz.py` genera la voz desde acá.
+Un `guion.json` por reel. Es el contrato entre lo que se enseña y lo que se ve: la composición se arma escena por escena desde acá, y `reelify voz` genera la voz desde acá.
 
 ## Estructura de un reel
 
@@ -60,7 +60,7 @@ Campos:
 
 - `visual` (obligatorio): qué se ve y qué se anima, con suficiente precisión para que alguien que no leyó el material pueda construirlo. Nombrá la técnica de `didactica.md` que corresponde al tipo de concepto.
 - `en_pantalla`: los textos que aparecen (títulos, etiquetas, fórmulas en forma legible). Son la versión simbólica; la voz no los lee palabra por palabra.
-- `formulas`: LaTeX para `scripts/formulas.mjs`, si la escena muestra fórmulas.
+- `formulas`: LaTeX para `reelify formulas`, si la escena muestra fórmulas.
 - `frases`: lo que dice la voz, en orden. Cada frase es un punto de sincronización: lo que la frase nombra aparece en pantalla cuando empieza esa frase. `cubre` lista los detalles que la frase **explica**. Una frase de puente lleva `"puente": "<id-del-concepto>"`. `subtitulo` (opcional) reemplaza el texto en los subtítulos cuando conviene la forma simbólica.
 - `de`: cantidad total de reels de la serie (para el chip "2/6").
 
@@ -69,7 +69,7 @@ Campos:
 El TTS lee literal. Escribí `texto` como se dice:
 
 - Números en palabras cuando son cortos o importa cómo se leen: "dos t menos una", "o de log de ene", "diez a la menos seis".
-- Nada de símbolos (`=`, `≤`, `^`, `O(`, `→`, `∑`, `/`) ni paréntesis explicativos: van en `en_pantalla`. `cobertura.py` avisa si se escapan.
+- Nada de símbolos (`=`, `≤`, `^`, `O(`, `→`, `∑`, `/`) ni paréntesis explicativos: van en `en_pantalla`. `reelify cobertura` avisa si se escapan.
 - Siglas: como se pronuncian ("be ese te" no, mejor "árbol binario de búsqueda"; "SQL" → "ese cu ele" o "sequel" según la cátedra).
 - Variables de una letra: "la clave k", "el nodo x".
 - Frases cortas, de 6–20 palabras, con una idea cada una. La coma es una pausa; el punto, una pausa larga.
@@ -87,7 +87,7 @@ El TTS lee literal. Escribí `texto` como se dice:
 ## Gate
 
 ```bash
-python3 <skill-dir>/scripts/cobertura.py reelify-output/<materia> --tema <tema> --guiones \
+reelify cobertura reelify-output/<materia> --tema <tema> --guiones \
   --reporte reelify-output/<materia>/temas/<tema>/cobertura.md
 ```
 

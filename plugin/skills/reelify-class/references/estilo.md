@@ -50,7 +50,7 @@ Pizarrón oscuro, trazos de tiza limpios, acentos en amarillo. Serio pero cercan
 
 ## `estilo.json`
 
-Los tokens de arriba, para los scripts (`armar_reel.py` los usa en el chip, los subtítulos y los borradores de escena):
+Los tokens de arriba, para los scripts (`reelify armar` los usa en el chip, los subtítulos y los borradores de escena):
 
 ```json
 {

@@ -5,7 +5,7 @@ El mapa de conceptos es la pieza central de /reelify-class: todo lo demás (plan
 ## 1. Extraer
 
 ```bash
-python3 <skill-dir>/scripts/extraer_material.py <archivos-o-carpetas> --out reelify-output/<materia>/material
+reelify material <archivos-o-carpetas> --out reelify-output/<materia>/material
 ```
 
 Genera un `.md` por archivo con marcas `<!-- p:N -->` (páginas) o `<!-- s:N -->` (diapositivas) y `material/fuentes.json` con un id por archivo (`f1`, `f2`…). Si el material ya fue extraído en una corrida anterior, el script reusa los ids.
@@ -98,7 +98,7 @@ Agregá los temas y conceptos nuevos sin renombrar ids existentes (los usan seri
 ## Gate
 
 ```bash
-python3 <skill-dir>/scripts/cobertura.py reelify-output/<materia> --solo-mapa
+reelify cobertura reelify-output/<materia> --solo-mapa
 ```
 
 Sin errores. Después, hacé una pasada final de control contra el material: recorré cada archivo sección por sección y verificá que lo que dice está en algún detalle.

@@ -2,7 +2,7 @@
 // composición de Hyperframes (sin red ni JS en el render).
 //
 // Uso:
-//   node formulas.mjs <composition-dir> <formulas.json | guion.json>
+//   reelify formulas <composition-dir> <formulas.json | guion.json>
 //
 // formulas.json: { "id": "LaTeX", ... }  o  { "id": { "tex": "...", "display": true } }
 //
@@ -23,19 +23,19 @@ import path from "node:path";
 
 const [compDir, archivo] = process.argv.slice(2);
 if (!compDir || !archivo) {
-  console.error("Uso: node formulas.mjs <composition-dir> <formulas.json>");
+  console.error("Uso: reelify formulas <composition-dir> <formulas.json>");
   process.exit(2);
 }
 
 function cargarKatex() {
-  const intentos = [process.cwd(), path.join(os.homedir(), ".cache", "reelify-class")];
+  const intentos = [process.cwd(), path.join(os.homedir(), ".cache", "reelify")];
   for (const base of intentos) {
     try {
       const req = createRequire(path.join(base, "noop.js"));
       return { katex: req("katex"), dir: path.dirname(req.resolve("katex/package.json")) };
     } catch {}
   }
-  const cache = path.join(os.homedir(), ".cache", "reelify-class");
+  const cache = path.join(os.homedir(), ".cache", "reelify");
   fs.mkdirSync(cache, { recursive: true });
   console.error(`Instalando katex en ${cache} (una sola vez)…`);
   execFileSync("npm", ["install", "--silent", "--no-audit", "--no-fund", "--prefix", cache, "katex@0.16"], {

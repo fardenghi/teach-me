@@ -13,11 +13,10 @@ Lo que generó `/reelify-class "Árboles B"`:
 Para renderizar otro reel del ejemplo (desde esta carpeta):
 
 ```bash
-S=../../plugin/skills/reelify-class/scripts
 R=reelify-output/estructuras-de-datos/temas/arboles-b/reels/04-que-tan-alto
-python3 $S/voz.py $R/guion.json --out $R/composition/assets/voz
-python3 $S/armar_reel.py $R --estilo reelify-output/estructuras-de-datos/estilo.json
-node $S/formulas.mjs $R/composition $R/guion.json
+reelify voz $R/guion.json --out $R/composition/assets/voz
+reelify armar $R --estilo reelify-output/estructuras-de-datos/estilo.json
+reelify formulas $R/composition $R/guion.json
 # …escribir las escenas en $R/composition/compositions/esc-*.html…
 cd $R/composition && npx hyperframes check && npx hyperframes render --output ../reel.mp4
 ```

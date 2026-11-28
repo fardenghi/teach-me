@@ -5,9 +5,9 @@ Por cada reel, en este orden: voz → esqueleto → fórmulas → escenas → ch
 ## 1. Voz
 
 ```bash
-python3 <skill-dir>/scripts/voz.py <reel-dir>/guion.json --out <reel-dir>/composition/assets/voz [--voz ef_dora] [--velocidad 1.0]
+reelify voz <reel-dir>/guion.json --out <reel-dir>/composition/assets/voz [--voz ef_dora] [--velocidad 1.0]
 # con ElevenLabs:
-python3 <skill-dir>/scripts/voz.py <reel-dir>/guion.json --out <reel-dir>/composition/assets/voz --motor elevenlabs --voz "<nombre-o-id>"
+reelify voz <reel-dir>/guion.json --out <reel-dir>/composition/assets/voz --motor elevenlabs --voz "<nombre-o-id>"
 ```
 
 - Sintetiza **cada frase por separado** con Kokoro (`hyperframes tts`) o ElevenLabs, recorta el silencio, las une con pausas fijas (0.22 s entre frases, 0.5 s entre escenas) y normaliza a −16 LUFS.
@@ -21,7 +21,7 @@ python3 <skill-dir>/scripts/voz.py <reel-dir>/guion.json --out <reel-dir>/compos
 ## 2. Esqueleto
 
 ```bash
-python3 <skill-dir>/scripts/armar_reel.py <reel-dir> --estilo reelify-output/<materia>/estilo.json [--musica pista.mp3]
+reelify armar <reel-dir> --estilo reelify-output/<materia>/estilo.json [--musica pista.mp3]
 ```
 
 `estilo.json` son los tokens de `estilo.md` (fondo, tinta, atenuado, acento, error, ok, panel, fuentes, subtítulos, chip). Genera en `composition/`:
@@ -33,12 +33,12 @@ python3 <skill-dir>/scripts/armar_reel.py <reel-dir> --estilo reelify-output/<ma
 | `compositions/fondo.html` | borrador del script, una vez; después es tuyo (fondo persistente: textura de pizarrón, grilla, etc.) |
 | `compositions/esc-<id>.html` | borrador del script, una vez; **acá va el trabajo**: reemplazalo por la escena real |
 
-Si regenerás la voz, volvé a correr `armar_reel.py`: actualiza tiempos y subtítulos sin tocar tus escenas, y como las escenas leen sus tiempos de `window.REELIFY_T`, se re-sincronizan solas.
+Si regenerás la voz, volvé a correr `reelify armar`: actualiza tiempos y subtítulos sin tocar tus escenas, y como las escenas leen sus tiempos de `window.REELIFY_T`, se re-sincronizan solas.
 
 ## 3. Fórmulas
 
 ```bash
-node <skill-dir>/scripts/formulas.mjs <reel-dir>/composition <reel-dir>/guion.json
+reelify formulas <reel-dir>/composition <reel-dir>/guion.json
 ```
 
 Prerenderiza a HTML con KaTeX los campos `formulas` del guion (sin red ni JS en el render) y copia CSS y fuentes a `assets/katex/`. En la escena: `<link rel="stylesheet" href="assets/katex/katex.min.css" />` dentro del `<template>` y el HTML de `assets/katex/formulas.json` pegado en el elemento. Para resaltar una parte cuando la voz la nombra, envolvela en el LaTeX con `\htmlId{nombre}{...}` y animá `#nombre`.

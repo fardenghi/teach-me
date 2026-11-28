@@ -10,10 +10,8 @@ from pathlib import Path
 
 import pytest
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "plugin" / "skills" / "reelify-class" / "scripts"
-sys.path.insert(0, str(SCRIPTS))
-import cobertura  # noqa: E402
-import voz  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cli"))
+from reelify import cobertura, voz  # noqa: E402
 
 
 def mapa_base():
@@ -216,7 +214,7 @@ def test_voz_con_tts_falso(tmp_path, monkeypatch):
 
 
 def test_armar_reel(tmp_path):
-    import armar_reel
+    from reelify import armar as armar_reel
     gs = tmp_path / "gsap.min.js"
     gs.write_text("/* gsap */")
     rd = tmp_path / "temas" / "b" / "reels" / "01-uno"
@@ -251,7 +249,7 @@ def test_armar_reel(tmp_path):
 import io  # noqa: E402
 import urllib.error  # noqa: E402
 
-import tts_elevenlabs as el  # noqa: E402
+from reelify import elevenlabs as el  # noqa: E402
 
 
 class _Resp(io.BytesIO):
@@ -288,32 +286,27 @@ def api(monkeypatch):
 
     monkeypatch.setattr(el.urllib.request, "urlopen", urlopen)
     monkeypatch.setattr(el.time, "sleep", lambda s: None)
-    monkeypatch.setenv("REELIFY_ELEVENLABS_API_KEY", "sk_prueba")
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "sk_prueba")
     return pedidos
 
 
-def test_api_key_solo_de_la_opcion_del_plugin(tmp_path, monkeypatch):
-    monkeypatch.setenv("REELIFY_ELEVENLABS_API_KEY", "sk_plugin")
-    assert el.cargar_api_key() == "sk_plugin"
-    monkeypatch.delenv("REELIFY_ELEVENLABS_API_KEY")
-    monkeypatch.setenv("ELEVENLABS_API_KEY", "sk_otra")  # no se lee: la key llega solo por el plugin
-    (tmp_path / ".env").write_text("ELEVENLABS_API_KEY=sk_dotenv\n")
-    monkeypatch.chdir(tmp_path)
+def test_api_key_env_archivo_y_faltante(tmp_path, monkeypatch):
+    monkeypatch.setenv("ELEVENLABS_API_KEY", "sk_env")
+    assert el.cargar_api_key() == "sk_env"
+    monkeypatch.delenv("ELEVENLABS_API_KEY")
+    archivo = tmp_path / "elevenlabs.key"
+    monkeypatch.setattr(el, "ARCHIVO_KEY", archivo)
     with pytest.raises(SystemExit, match="Falta la API key"):
         el.cargar_api_key()
+    archivo.write_text("sk_archivo\n")
+    assert el.cargar_api_key() == "sk_archivo"
 
 
-def test_hook_expone_la_key(tmp_path):
-    hooks = json.loads((SCRIPTS.parents[2] / "hooks" / "hooks.json").read_text())
-    cmd = hooks["hooks"]["SessionStart"][0]["hooks"][0]["command"]
-    envf = tmp_path / "env"
-    env = {"PATH": "/usr/bin:/bin", "CLAUDE_ENV_FILE": str(envf), "CLAUDE_PLUGIN_OPTION_ELEVENLABS_API_KEY": "sk_x1"}
-    assert subprocess.run(["sh", "-c", cmd], env=env).returncode == 0
-    assert envf.read_text() == "export REELIFY_ELEVENLABS_API_KEY='sk_x1'\n"
-    envf.unlink()
-    del env["CLAUDE_PLUGIN_OPTION_ELEVENLABS_API_KEY"]
-    assert subprocess.run(["sh", "-c", cmd], env=env).returncode == 0
-    assert not envf.exists()
+def test_cli_dispatch(capsys):
+    from reelify import cli
+    assert cli.main(["--help"]) == 0
+    assert "cobertura" in capsys.readouterr().out
+    assert cli.main(["nada"]) == 2
 
 
 def test_resolver_voz(api):

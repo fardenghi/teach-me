@@ -15,13 +15,12 @@ reparten según la longitud de cada palabra (aproximado, alcanza para
 subtítulos).
 
 Uso:
-  python3 voz.py guion.json --out composition/assets/voz [--voz ef_dora] [--velocidad 1.0]
-  python3 voz.py guion.json --out composition/assets/voz --motor elevenlabs --voz <nombre-o-id>
+  reelify voz guion.json --out composition/assets/voz [--voz ef_dora] [--velocidad 1.0]
+  reelify voz guion.json --out composition/assets/voz --motor elevenlabs --voz <nombre-o-id>
 
 Variables de entorno:
   HYPERFRAMES_CMD     comando para invocar la CLI (por defecto "npx -y hyperframes")
-  REELIFY_ELEVENLABS_API_KEY  key de ElevenLabs; la pone el hook del plugin a partir de su
-                              opción "ElevenLabs API key" (ver tts_elevenlabs.py)
+  ELEVENLABS_API_KEY  key de ElevenLabs (ver `reelify elevenlabs --help`)
 """
 from __future__ import annotations
 
@@ -169,11 +168,11 @@ def main(argv=None) -> int:
     vel = a.velocidad or g.get("velocidad") or 1.0
     modelo = None
     if motor == "elevenlabs":
-        import tts_elevenlabs as el
+        from . import elevenlabs as el
         voz_pedida = a.voz or g.get("voz")
         if not voz_pedida or voz_pedida in VOCES_ES:
             raise SystemExit("Con --motor elevenlabs pasá --voz <nombre-o-id> de tu cuenta "
-                             "(python3 tts_elevenlabs.py --listar-voces)")
+                             "(reelify elevenlabs --listar-voces)")
         key = el.cargar_api_key()
         voz = el.resolver_voz(voz_pedida, key)
         modelo = a.modelo or g.get("modelo") or el.MODELO_DEFECTO

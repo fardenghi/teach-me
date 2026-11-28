@@ -2,7 +2,7 @@
 
 Genera (y regenera en cada corrida) lo que es mecánico:
 
-  composition/assets/vendor/gsap.min.js GSAP local (npm, cacheado en ~/.cache/reelify-class)
+  composition/assets/vendor/gsap.min.js GSAP local (npm, cacheado en ~/.cache/reelify)
   composition/index.html                1080×1920, una escena por escena del guion,
                                         cada una con su inicio y duración exactos;
                                         pista de voz; música opcional; tiempos de
@@ -21,7 +21,7 @@ Las escenas leen los tiempos de sus frases desde window.REELIFY_T["<escena>"]
 volver a correr este script: las animaciones se re-sincronizan solas.
 
 Uso:
-  python3 armar_reel.py <reel-dir> --estilo reelify-output/<materia>/estilo.json [--musica pista.mp3]
+  reelify armar <reel-dir> --estilo reelify-output/<materia>/estilo.json [--musica pista.mp3]
 
 <reel-dir> contiene guion.json y composition/assets/voz/{voz.wav,tiempos.json,subtitulos.json}
 (generados por voz.py). El título del tema sale de ../../serie.json.
@@ -39,7 +39,7 @@ from pathlib import Path
 
 GSAP_VERSION = "3.15.0"
 GSAP_LOCAL = "assets/vendor/gsap.min.js"  # copia local: el render no depende de ningún CDN
-CACHE = Path.home() / ".cache" / "reelify-class"
+CACHE = Path.home() / ".cache" / "reelify"
 W, H = 1080, 1920
 ESTILO_DEFECTO = {
     "fondo": "#14171C", "tinta": "#F2EFE6", "atenuado": "#8A8F98", "acento": "#FFC94A",
@@ -110,7 +110,7 @@ def index_html(g, t, e, escenas, musica: str | None) -> str:
         mus = (f'\n      <audio id="musica" src="assets/{musica}" data-start="0" data-duration="{total}" '
                f'data-track-index="6" data-volume="{e["musica_volumen"]}" data-fade-in="0.4" data-fade-out="1.5"></audio>')
     return f"""<!doctype html>
-<!-- GENERADO por /reelify-class (armar_reel.py). No editar a mano: se regenera con cada corrida.
+<!-- GENERADO por `reelify armar`. No editar a mano: se regenera con cada corrida.
      El trabajo creativo va en compositions/<escena>.html y compositions/fondo.html. -->
 <html lang="es">
   <head>
@@ -154,7 +154,7 @@ def index_html(g, t, e, escenas, musica: str | None) -> str:
 
 def chip_html(texto: str, total: float, e: dict) -> str:
     c = e["chip"]
-    return f"""<!-- GENERADO por /reelify-class (armar_reel.py) -->
+    return f"""<!-- GENERADO por `reelify armar` -->
 <template>
   <style>
     #root {{ position: absolute; inset: 0; {css_vars(e)} }}
@@ -200,7 +200,7 @@ def subtitulos_html(subs: list[dict], total: float, e: dict) -> str:
         tweens.append(f'tl.fromTo("#st-{i}", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: 0.12, ease: "power2.out" }}, {ini});')
     banda = ("background: color-mix(in srgb, var(--fondo) 72%, transparent); padding: 10px 22px; border-radius: 14px;"
              if s.get("banda", True) else "")
-    return f"""<!-- GENERADO por /reelify-class (armar_reel.py) desde assets/voz/subtitulos.json -->
+    return f"""<!-- GENERADO por `reelify armar` desde assets/voz/subtitulos.json -->
 <template>
   <style>
     #root {{ position: absolute; inset: 0; {css_vars(e)} }}
@@ -224,7 +224,7 @@ def subtitulos_html(subs: list[dict], total: float, e: dict) -> str:
 
 
 def fondo_html(e: dict) -> str:
-    return f"""<!-- Fondo persistente de todo el reel (lo escribe el agente; armar_reel.py no lo pisa). -->
+    return f"""<!-- Fondo persistente de todo el reel (lo escribe el agente; `reelify armar` no lo pisa). -->
 <template>
   <style>
     #root {{ position: absolute; inset: 0; {css_vars(e)} }}
@@ -252,7 +252,7 @@ def escena_stub(es_guion: dict, es_t: dict, e: dict, primera: bool = False) -> s
         entrada = (f'tl.fromTo("#{s}-titulo", {{ opacity: 0, filter: "blur(8px)" }}, '
                    f'{{ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }}, T.f1);')
     visual = re.sub(r"\s+", " ", es_guion.get("visual", "")).replace("*/", "")
-    return f"""<!-- Escena "{es_guion['id']}" — BORRADOR generado por armar_reel.py. Reemplazalo por la escena real.
+    return f"""<!-- Escena "{es_guion['id']}" — BORRADOR generado por `reelify armar`. Reemplazalo por la escena real.
      VISUAL: {esc(visual)}
      EN PANTALLA: {esc(' | '.join(es_guion.get('en_pantalla') or []))}
 -->
@@ -286,7 +286,7 @@ def main(argv=None) -> int:
     ap.add_argument("--estilo", type=Path, help="estilo.json con los tokens de la serie")
     ap.add_argument("--musica", type=Path, help="pista de música (se copia a assets/)")
     ap.add_argument("--titulo-tema", help="por defecto, 'titulo' de ../../serie.json")
-    ap.add_argument("--gsap", type=Path, help="gsap.min.js local (por defecto se instala con npm en ~/.cache/reelify-class)")
+    ap.add_argument("--gsap", type=Path, help="gsap.min.js local (por defecto se instala con npm en ~/.cache/reelify)")
     a = ap.parse_args(argv)
 
     rd = a.reel_dir

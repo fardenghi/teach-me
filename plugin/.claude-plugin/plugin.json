@@ -1,21 +1,22 @@
 {
   "name": "reelify-class",
   "displayName": "Reelify Class",
-  "version": "0.2.0",
-  "description": "Convierte el material de una materia (apuntes, PDFs, diapositivas) en series de reels educativos verticales, animados y narrados en español, que cubren todo el contenido tema por tema. Renderiza con Hyperframes.",
-  "author": { "name": "fardenghi", "url": "https://github.com/fardenghi" },
+  "version": "0.3.0",
+  "description": "Convierte el material de una materia (apuntes, PDFs, diapositivas) en series de reels educativos verticales, animados y narrados en español, que cubren todo el contenido tema por tema. Usa Hyperframes y la CLI reelify.",
+  "author": {
+    "name": "fardenghi",
+    "url": "https://github.com/fardenghi"
+  },
   "homepage": "https://github.com/fardenghi/teach-me",
   "repository": "https://github.com/fardenghi/teach-me",
   "license": "MIT",
-  "keywords": ["video", "educacion", "reels", "hyperframes", "estudio", "español"],
-  "icon": "./.claude-plugin/icon.png",
-  "userConfig": {
-    "elevenlabs_api_key": {
-      "type": "string",
-      "title": "ElevenLabs API key (opcional)",
-      "description": "Solo si querés la voz de ElevenLabs (--motor elevenlabs). Sin key se usa Kokoro, local y gratis.",
-      "sensitive": true,
-      "required": false
-    }
-  }
+  "keywords": [
+    "video",
+    "educacion",
+    "reels",
+    "hyperframes",
+    "estudio",
+    "español"
+  ],
+  "icon": "./.claude-plugin/icon.png"
 }

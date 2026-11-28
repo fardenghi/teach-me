@@ -35,7 +35,7 @@ Le pasás el material de una materia y los temas que querés; te devuelve, por c
 
 ## Leyes (valen para todos los reels)
 
-1. **Completo.** Cada detalle del material de ese tema queda en algún reel. Si no entra, se agrega un reel; nunca se recorta contenido para que entre. `cobertura.py` es el juez.
+1. **Completo.** Cada detalle del material de ese tema queda en algún reel. Si no entra, se agrega un reel; nunca se recorta contenido para que entre. `reelify cobertura` es el juez.
 2. **Fiel.** Toda afirmación, número, fórmula, nombre y paso sale del material. Los ejemplos, analogías y ganchos los podés inventar, y se notan como ejemplos ("supongamos…"). Si el material tiene un error evidente, no lo corrijas en silencio: anotalo en `serie.md` para el usuario.
 3. **Didáctico, no resumen.** Cada reel responde una pregunta concreta y la desarrolla: intuición → definición formal → ejemplo trabajado → para qué sirve o cómo se conecta. Un reel que enumera sin explicar está mal aunque cubra los ids.
 4. **Conectado.** Si un concepto usa otro (del mismo tema o de otro), el reel lo dice explícitamente: un puente breve de repaso, y el orden de la serie respeta los prerrequisitos.
@@ -63,16 +63,27 @@ reelify-output/<materia>/
 
 `<materia>` es un slug del nombre de la materia. Si `reelify-output/<materia>/` ya existe, **reusalo**: el mapa de conceptos, el estilo y los temas ya hechos son la memoria de la serie (así un tema nuevo puede hacer puentes a los anteriores). Nunca pises un reel renderizado sin que lo pidan; para rehacer, usá `--reel N`.
 
-`<skill-dir>` es la carpeta de este `SKILL.md` (Claude Code la muestra como "Base directory for this skill"). Los scripts están en `<skill-dir>/scripts/`. No adivines la ruta de instalación.
+Las tareas mecánicas (extraer texto, controlar cobertura, generar la voz, armar el proyecto, prerenderizar fórmulas) las hace la CLI `reelify`, que se instala aparte del plugin (ver Requisitos).
 
 ## Requisitos
 
-Node 22+, FFmpeg, Python 3.10+, la CLI de Hyperframes (`npx hyperframes`) con sus skills, y un motor de voz:
+Node 22+, FFmpeg, Python 3.10+, la CLI de Hyperframes (`npx hyperframes`) con sus skills, la CLI `reelify` y un motor de voz.
 
-- **Kokoro** (por defecto, local): `pip install kokoro-onnx soundfile`.
-- **ElevenLabs**: la API key se carga como opción del plugin ("ElevenLabs API key"); un hook de inicio de sesión la deja disponible a los scripts como `REELIFY_ELEVENLABS_API_KEY`. Nunca le pidas la key al usuario en el chat ni la escribas en archivos; si falta, decile que la cargue en la configuración del plugin (`/plugin` → `reelify-class`) y abra una sesión nueva. `python3 <skill-dir>/scripts/tts_elevenlabs.py --listar-voces` muestra las voces de su cuenta.
+**CLI `reelify`.** Primero fijate si ya está: `reelify --version`. Si no está, pedile permiso al usuario para instalarla (es código que se baja de GitHub) y usá esta versión fija:
 
-Antes de empezar corré `npx hyperframes doctor` y probá la voz con una frase corta (con ElevenLabs: `tts_elevenlabs.py --probar "…" --voz <voz>`). Si falta algo, pedí permiso antes de instalar y preferí opciones que no toquen el sistema (`uv run --with …`, `npx -y …`).
+```bash
+uv tool install "reelify[material] @ git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli"
+# sin uv:  pipx install "reelify[material] @ git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli"
+```
+
+Si el usuario no quiere instalar nada global, cada comando se puede correr como `uvx --from "reelify[material] @ git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli" reelify …`. En este archivo y en las referencias, `reelify …` significa cualquiera de las dos formas.
+
+Motor de voz:
+
+- **Kokoro** (por defecto, local): `pip install kokoro-onnx soundfile` (o el extra `[kokoro]` de la CLI).
+- **ElevenLabs** (opcional): el usuario carga su key en su propia terminal antes de abrir la sesión (`export ELEVENLABS_API_KEY=YOUR_API_KEY`, o el archivo que indica `reelify elevenlabs --help`). Nunca le pidas la key en el chat, no la escribas en ningún archivo ni la pases como argumento; si falta, decile cómo cargarla y seguí con Kokoro si lo prefiere. `reelify elevenlabs --listar-voces` muestra las voces de su cuenta.
+
+Antes de empezar corré `npx hyperframes doctor` y probá la voz con una frase corta (con ElevenLabs: `reelify elevenlabs --probar "…" --voz <voz>`). Si falta algo, pedí permiso antes de instalar y preferí opciones que no toquen el sistema (`uv run --with …`, `npx -y …`).
 
 ---
 
@@ -80,9 +91,9 @@ Antes de empezar corré `npx hyperframes doctor` y probá la voz con una frase c
 
 **Leé:** [references/paso-1-material.md](references/paso-1-material.md)
 
-Extraé el material con `scripts/extraer_material.py`, leelo entero (incluidas las páginas marcadas `revisar_visual`, mirándolas como imagen) y escribí o ampliá `conceptos.json`: temas, conceptos, cada concepto bajado a **detalles atómicos** con su fuente, y las relaciones `requiere` entre conceptos, también entre temas distintos.
+Extraé el material con `reelify material`, leelo entero (incluidas las páginas marcadas `revisar_visual`, mirándolas como imagen) y escribí o ampliá `conceptos.json`: temas, conceptos, cada concepto bajado a **detalles atómicos** con su fuente, y las relaciones `requiere` entre conceptos, también entre temas distintos.
 
-**Gate:** `python3 <skill-dir>/scripts/cobertura.py reelify-output/<materia> --solo-mapa` sale sin errores, y cada tema pedido existe en el mapa. Si un tema pedido no está en el material, decíselo al usuario y no lo inventes.
+**Gate:** `reelify cobertura reelify-output/<materia> --solo-mapa` sale sin errores, y cada tema pedido existe en el mapa. Si un tema pedido no está en el material, decíselo al usuario y no lo inventes.
 
 ## Paso 2 — Plan de la serie
 
@@ -90,7 +101,7 @@ Extraé el material con `scripts/extraer_material.py`, leelo entero (incluidas l
 
 Por cada tema, dividí su contenido en reels: escribí `serie.json` (qué detalles cubre cada reel y qué puentes hace a otros temas) y `serie.md` (el plan legible). Si `estilo.md` y `estilo.json` no existen todavía, definilos ahora ([references/estilo.md](references/estilo.md)).
 
-**Gate:** `cobertura.py <materia-dir> --tema <tema>` sin errores: ningún detalle sin asignar, ids válidos, prerrequisitos en orden, puentes declarados. Con `--solo-plan`, pará acá: mostrale al usuario `serie.md` y la cantidad de reels y la duración estimada.
+**Gate:** `reelify cobertura <materia-dir> --tema <tema>` sin errores: ningún detalle sin asignar, ids válidos, prerrequisitos en orden, puentes declarados. Con `--solo-plan`, pará acá: mostrale al usuario `serie.md` y la cantidad de reels y la duración estimada.
 
 ## Paso 3 — Guiones
 
@@ -98,7 +109,7 @@ Por cada tema, dividí su contenido en reels: escribí `serie.json` (qué detall
 
 Escribí `guion.json` por reel: escenas con su dirección visual y frases de voz, cada frase marcando qué detalles explica. El texto se escribe para ser **hablado** por un TTS (números y símbolos en palabras); lo simbólico va en pantalla.
 
-**Gate:** `cobertura.py <materia-dir> --tema <tema> --guiones --reporte <tema-dir>/cobertura.md` sin errores. Después leé la tabla de `cobertura.md` fila por fila: cada frase tiene que **explicar** el detalle que dice cubrir, no solo nombrarlo. Corregí las que no.
+**Gate:** `reelify cobertura <materia-dir> --tema <tema> --guiones --reporte <tema-dir>/cobertura.md` sin errores. Después leé la tabla de `cobertura.md` fila por fila: cada frase tiene que **explicar** el detalle que dice cubrir, no solo nombrarlo. Corregí las que no.
 
 ## Paso 4 — Voz y composición
 
@@ -106,9 +117,9 @@ Escribí `guion.json` por reel: escenas con su dirección visual y frases de voz
 **Leé:** las skills de Hyperframes: `hyperframes` (contrato, `references/format.md`, `references/motion.md`, `references/captions.md`, `references/types/vertical.md`, `references/types/explainer.md`), `hyperframes-cli`, `hyperframes-registry` y `media-use` si hay música. /reelify-class es su propio flujo: **salteá** el paso de storylines de `hyperframes` (no leas `references/story.md`, no propongas storylines, no escribas `SPEC.md`): el guion y el brief los reemplazan. Salteá también `usage`, `history`, `feedback` y `REVIEW.md`; `check` es el gate.
 
 Por cada reel:
-1. `scripts/voz.py`: la voz, con los tiempos exactos de cada escena y frase, y los subtítulos.
-2. `scripts/armar_reel.py`: el proyecto Hyperframes con las escenas montadas en su tiempo, la voz, los subtítulos quemados y el chip de serie, más un borrador por escena.
-3. `scripts/formulas.mjs`: las fórmulas del guion, prerenderizadas con KaTeX.
+1. `reelify voz`: la voz, con los tiempos exactos de cada escena y frase, y los subtítulos.
+2. `reelify armar`: el proyecto Hyperframes con las escenas montadas en su tiempo, la voz, los subtítulos quemados y el chip de serie, más un borrador por escena.
+3. `reelify formulas`: las fórmulas del guion, prerenderizadas con KaTeX.
 4. Vos: cada escena (`compositions/esc-<id>.html`), revelando cada elemento cuando la voz lo nombra.
 
 **Gate:** `npx hyperframes check --json` sin errores dentro de cada `composition/`, y stills revisados de cada escena.

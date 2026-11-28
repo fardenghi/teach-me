@@ -1,15 +1,13 @@
-"""Voz con ElevenLabs para /reelify-class (lo usa voz.py con --motor elevenlabs).
+"""Voz con ElevenLabs para reelify (lo usa `reelify voz` con --motor elevenlabs).
 
-API key: se carga como opción del plugin (userConfig "elevenlabs_api_key", sensible: Claude Code
-la guarda en el almacén seguro del sistema). Un hook SessionStart del plugin la expone a los
-comandos de la sesión como REELIFY_ELEVENLABS_API_KEY, que es lo único que lee este script.
-Fuera del plugin: export REELIFY_ELEVENLABS_API_KEY=YOUR_API_KEY.
+API key: la variable de entorno ELEVENLABS_API_KEY, o el archivo ~/.config/reelify/elevenlabs.key
+(solo la key, en una línea). La carga el usuario; reelify no la pide ni la guarda.
 
 La key nunca se imprime ni se guarda en los archivos de salida.
 
 Uso directo:
-  python3 tts_elevenlabs.py --listar-voces            # voces de tu cuenta
-  python3 tts_elevenlabs.py --probar "Hola" --voz <nombre-o-id> --out prueba.wav
+  reelify elevenlabs --listar-voces            # voces de tu cuenta
+  reelify elevenlabs --probar "Hola" --voz <nombre-o-id> --out prueba.wav
 
 Solo usa la biblioteca estándar (más ffmpeg si la cuenta no permite salida PCM).
 """
@@ -43,18 +41,22 @@ class ErrorElevenLabs(SystemExit):
 
 # ---------------------------------------------------------------- API key
 
-ENV_KEY = "REELIFY_ELEVENLABS_API_KEY"
+ENV_KEY = "ELEVENLABS_API_KEY"
+ARCHIVO_KEY = Path.home() / ".config" / "reelify" / "elevenlabs.key"
 
 
 def cargar_api_key() -> str:
     k = os.environ.get(ENV_KEY, "").strip()
     if k:
         return k
+    if ARCHIVO_KEY.is_file():
+        k = ARCHIVO_KEY.read_text(encoding="utf-8").strip()
+        if k:
+            return k
     raise ErrorElevenLabs(
-        "Falta la API key de ElevenLabs.\n"
-        "  Con el plugin instalado: cargala en la opción \"ElevenLabs API key\" del plugin\n"
-        "  (/plugin → reelify-class → Configure) y abrí una sesión nueva.\n"
-        f"  Sin el plugin: export {ENV_KEY}=YOUR_API_KEY"
+        "Falta la API key de ElevenLabs. Cargala en tu terminal (no en el chat):\n"
+        f"  export {ENV_KEY}=YOUR_API_KEY\n"
+        f"  o guardala en {ARCHIVO_KEY} (solo la key, en una línea; chmod 600)"
     )
 
 
@@ -79,7 +81,7 @@ def _pedir(metodo: str, ruta: str, key: str, cuerpo: dict | None = None, query: 
                 espera *= 2
                 continue
             if e.code == 401:
-                raise ErrorElevenLabs('ElevenLabs rechazó la API key (401). Revisá la opción "ElevenLabs API key" del plugin.')
+                raise ErrorElevenLabs('ElevenLabs rechazó la API key (401). Revisá ELEVENLABS_API_KEY.')
             raise _ErrorHTTP(e.code, detalle)
         except urllib.error.URLError as e:
             if i < intentos - 1:

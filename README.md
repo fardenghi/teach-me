@@ -35,16 +35,9 @@ reelify-output/<materia>/
 
 ## Instalación
 
-Requisitos: Node 22+, FFmpeg, Python 3.10+, y un motor de voz.
+Requisitos: Node 22+, FFmpeg, Python 3.10+ y [uv](https://docs.astral.sh/uv/) (o pipx).
 
-```bash
-npx hyperframes skills          # instala las skills de Hyperframes para tu agente
-npx hyperframes doctor          # chequea Chrome, FFmpeg y TTS
-```
-
-**Voz con Kokoro** (por defecto, local y gratis): `pip install kokoro-onnx soundfile`.
-
-El plugin, en Claude Code:
+**1. El plugin** (las instrucciones para el agente), en Claude Code:
 
 ```
 /plugin marketplace add fardenghi/teach-me
@@ -53,20 +46,39 @@ El plugin, en Claude Code:
 
 En Codex: `codex plugin marketplace add fardenghi/teach-me`.
 
-**Voz con ElevenLabs** (opcional, más natural, paga por caracteres): al instalar el plugin, Claude Code pide la opción **ElevenLabs API key**. Se guarda en el almacén seguro del sistema, no en archivos. Para cargarla o cambiarla después: `/plugin` → `reelify-class` → configurar, y abrí una sesión nueva. Después pedile al agente que liste las voces de tu cuenta y usá una con `--motor elevenlabs --voz "<nombre>"`.
+**2. La CLI `reelify`** (las herramientas que usa el plugin: extraer texto, cobertura, voz, armado del reel, fórmulas). Si no la instalás, el agente te la ofrece la primera vez:
 
-Sin el plugin (copiando la skill a mano), la key se pasa como variable de entorno: `export REELIFY_ELEVENLABS_API_KEY=YOUR_API_KEY`.
+```bash
+uv tool install "reelify[material] @ git+https://github.com/fardenghi/teach-me@v0.3.0#subdirectory=cli"
+```
+
+**3. Hyperframes y la voz:**
+
+```bash
+npx hyperframes skills          # skills de Hyperframes para tu agente
+npx hyperframes doctor          # chequea Chrome, FFmpeg y TTS
+pip install kokoro-onnx soundfile   # voz local con Kokoro (por defecto, gratis)
+```
+
+**Voz con ElevenLabs** (opcional, más natural, paga por caracteres): cargá la key en tu terminal antes de abrir Claude Code, nunca en el chat:
+
+```bash
+export ELEVENLABS_API_KEY=YOUR_API_KEY
+reelify elevenlabs --listar-voces        # elegí una voz
+```
+
+y pedí los reels con `--motor elevenlabs --voz "<nombre>"`.
 
 ## Estructura del repo
 
 ```
 .claude-plugin/marketplace.json   marketplace (apunta a ./plugin)
-plugin/                           el plugin: lo único que se instala
-  .claude-plugin/plugin.json      manifiesto, ícono y opción de la API key
-  hooks/hooks.json                expone la API key a la sesión
-  skills/reelify-class/           SKILL.md, references/, scripts/
-examples/                         ejemplo con un reel renderizado (no se instala)
-tests/                            tests de los scripts
+plugin/                           el plugin: solo Markdown, JSON y el ícono
+  .claude-plugin/plugin.json      manifiesto
+  skills/reelify-class/           SKILL.md y references/
+cli/                              la CLI reelify (Python), se instala aparte
+examples/                         ejemplo con un reel renderizado
+tests/                            tests de la CLI
 ```
 
 ## Uso
@@ -98,16 +110,16 @@ Correr de nuevo sobre la misma materia reusa el mapa y el estilo: los temas nuev
 
 [`examples/arboles-b/`](examples/arboles-b/): un apunte corto de árboles B convertido en una serie de 5 reels (mapa de 27 detalles, plan, 5 guiones, reporte de cobertura) y el reel 2 renderizado: [`reel.mp4`](examples/arboles-b/reelify-output/estructuras-de-datos/temas/arboles-b/reels/02-claves-por-nodo/reel.mp4).
 
-## Scripts
+## CLI `reelify`
 
-Todos en `plugin/skills/reelify-class/scripts/`, sin dependencias fuera de la biblioteca estándar salvo las indicadas:
+Vive en [`cli/`](cli/) y solo usa la biblioteca estándar de Python (más extras opcionales):
 
-- `extraer_material.py`: PDF/PPTX/DOCX/MD/HTML a texto con marcas de página; marca las páginas que hay que mirar como imagen (`pdftotext` o `pypdf`, `python-pptx`, `python-docx`).
-- `cobertura.py`: valida el mapa, el plan y los guiones; escribe `cobertura.md`.
-- `voz.py`: voz frase por frase (Kokoro vía `hyperframes tts`, o ElevenLabs), tiempos exactos, subtítulos y normalización a −16 LUFS.
-- `tts_elevenlabs.py`: cliente de ElevenLabs (carga de la API key, voces, contexto entre frases, reintentos); también lista voces y hace pruebas.
-- `armar_reel.py`: proyecto Hyperframes del reel (escenas en su tiempo, voz, subtítulos con la palabra activa resaltada, chip "Tema · n/N"). Copia GSAP al proyecto (instalado con npm en `~/.cache/reelify-class`), así el render no depende de un CDN.
-- `formulas.mjs`: LaTeX a HTML con KaTeX (se instala solo en `~/.cache/reelify-class`).
+- `reelify material`: PDF/PPTX/DOCX/MD/HTML a texto con marcas de página; marca las páginas que hay que mirar como imagen (`pdftotext` o el extra `[material]`).
+- `reelify cobertura`: valida el mapa, el plan y los guiones; escribe `cobertura.md`.
+- `reelify voz`: voz frase por frase (Kokoro vía `hyperframes tts`, o ElevenLabs), tiempos exactos, subtítulos y normalización a −16 LUFS.
+- `reelify armar`: proyecto Hyperframes del reel (escenas en su tiempo, voz, subtítulos con la palabra activa resaltada, chip "Tema · n/N"). Copia GSAP al proyecto (instalado con npm en `~/.cache/reelify`), así el render no depende de un CDN.
+- `reelify formulas`: LaTeX a HTML con KaTeX (Node; se instala solo en `~/.cache/reelify`).
+- `reelify elevenlabs`: lista voces de tu cuenta y genera pruebas.
 
 Tests: `python3 -m pytest tests -q`.
 

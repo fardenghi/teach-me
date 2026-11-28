@@ -6,7 +6,7 @@ Un tema se convierte en una serie de reels. El plan decide cuántos, en qué ord
 
 - **Un reel = una pregunta.** "¿Por qué existen los árboles B?", "¿Cómo se inserta una clave cuando el nodo está lleno?". La pregunta es el gancho del reel y su título.
 - **Tamaño:** 5–12 detalles por reel, según su densidad. Un algoritmo con caso trabajado puede ocupar un reel entero con 6 detalles; varias definiciones cortas entran 10–12. Pensalo en tiempo: ~3 palabras por segundo de voz (con pausas), 45–90 s por reel, o sea 140–280 palabras.
-- **Orden por prerrequisitos:** si X `requiere` Y del mismo tema, Y aparece en un reel anterior o en el mismo (antes). `cobertura.py` lo controla.
+- **Orden por prerrequisitos:** si X `requiere` Y del mismo tema, Y aparece en un reel anterior o en el mismo (antes). `reelify cobertura` lo controla.
 - **Arco de la serie:**
   1. El primer reel ubica el tema: qué problema resuelve, dónde se usa, y los puentes a temas anteriores.
   2. Los del medio desarrollan definiciones → propiedades → operaciones/algoritmos → casos especiales.
@@ -59,7 +59,7 @@ La versión legible, para que el usuario apruebe o corrija:
 ## Gate
 
 ```bash
-python3 <skill-dir>/scripts/cobertura.py reelify-output/<materia> --tema <tema> --reporte reelify-output/<materia>/temas/<tema>/cobertura.md
+reelify cobertura reelify-output/<materia> --tema <tema> --reporte reelify-output/<materia>/temas/<tema>/cobertura.md
 ```
 
 Cero errores: ningún detalle `SIN CUBRIR`, ningún id inventado, orden de prerrequisitos correcto y puentes declarados.
