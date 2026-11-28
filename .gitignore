@@ -3,9 +3,10 @@ __pycache__/
 node_modules/
 .hyperframes/
 **/assets/voz/.cache/
+**/assets/vendor/
 .DS_Store
 # salidas de corridas reales (el ejemplo sí se versiona)
-/teach-me-output/
+/reelify-output/
 # secretos
 .env
 .env.*

@@ -1,6 +1,6 @@
 # Árboles B (apunte de ejemplo)
 
-> Material de ejemplo para probar /teach-me. Resumen de cátedra ficticio.
+> Material de ejemplo para probar /reelify-class. Resumen de cátedra ficticio.
 
 ## Repaso: altura de un árbol binario de búsqueda
 

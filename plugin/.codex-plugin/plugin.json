@@ -1,0 +1,33 @@
+{
+  "name": "reelify-class",
+  "version": "0.2.0",
+  "description": "Convierte el material de una materia en series de reels educativos verticales, animados y narrados.",
+  "author": {
+    "name": "fardenghi"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "educacion",
+    "reels",
+    "hyperframes",
+    "skill"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Reelify Class",
+    "shortDescription": "Reels educativos completos a partir del material de una materia.",
+    "longDescription": "Lee apuntes, PDFs y diapositivas, arma un mapa de conceptos de toda la materia, controla que cada detalle del material quede cubierto y genera, por tema, una serie de reels 9:16 con animaciones, voz en off en español y subtítulos.",
+    "developerName": "fardenghi",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Execute"
+    ],
+    "defaultPrompt": [
+      "Haceme los reels del tema Árboles B con este apunte.",
+      "/reelify-class todos los temas de la unidad 2"
+    ]
+  }
+}

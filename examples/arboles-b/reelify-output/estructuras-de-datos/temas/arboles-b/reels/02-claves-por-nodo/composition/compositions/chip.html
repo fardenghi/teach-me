@@ -1,0 +1,20 @@
+<!-- GENERADO por /reelify-class (armar_reel.py) -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; --fondo:#14171C;--tinta:#F2EFE6;--atenuado:#8A8F98;--acento:#FFC94A;--error:#FF6B6B;--ok:#6BD49A;--panel:#1E232B;--f-titulos:'Outfit';--f-texto:'Inter';--f-mono:'JetBrains Mono'; }
+    #chip-caja { position: absolute; top: 296px; left: 0; width: 100%; display: flex; justify-content: center; }
+    #chip-texto {
+      font-family: var(--f-texto); font-weight: 700; font-size: 30px; letter-spacing: 0.02em;
+      color: var(--atenuado); padding: 10px 26px; border: 2px solid color-mix(in srgb, var(--atenuado) 45%, transparent);
+      border-radius: 999px;
+    }
+  </style>
+  <div id="root" data-composition-id="chip" data-width="1080" data-height="1920">
+    <div id="chip-caja"><div id="chip-texto">Árboles B · 2/5</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#chip-texto", { opacity: 1 }, 0);
+    window.__timelines["chip"] = tl;
+  </script>
+</template>

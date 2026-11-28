@@ -8,6 +8,6 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pytest
-      - run: python -m pytest skills/teach-me/scripts/tests -q
+      - run: python -m pytest tests -q
       - name: Ejemplo pasa el gate de cobertura
-        run: python skills/teach-me/scripts/cobertura.py examples/arboles-b/teach-me-output/estructuras-de-datos --tema arboles-b --guiones
+        run: python plugin/skills/reelify-class/scripts/cobertura.py examples/arboles-b/reelify-output/estructuras-de-datos --tema arboles-b --guiones
